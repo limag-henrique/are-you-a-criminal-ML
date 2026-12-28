@@ -62,6 +62,10 @@ artifacts/audit_*/
 artifacts/live_analysis/
 artifacts/model_semantic_backup_*/
 artifacts/model_strict026/
+/criminalidadefacial/release/
+/criminalidadefacial/worker/node_modules/
+/criminalidadefacial/worker/.wrangler/
+/tmp/criminalidadefacial-smoke/
 
 # ==============================================================================
 # Logs, Processes & Temporary Runtime Files
@@ -103,6 +107,13 @@ research_audit_v2/.sensitive/
 research_audit_v2/.checkpoints/
 research_audit_v2/outputs/
 *.local.yaml
+
+# ==============================================================================
+# Graphify Outputs & Knowledge Graph Artifacts
+# ==============================================================================
+graphify-out/
+.graphify*/
+*.graphify*
 
 # ==============================================================================
 # OS Generated Files

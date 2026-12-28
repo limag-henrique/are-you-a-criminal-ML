@@ -22,6 +22,8 @@ import cv2
 import numpy as np
 import pandas as pd
 
+from face_profile_ml.gallery_calibration import build_gallery_calibration
+
 
 HTML = """<!doctype html>
 <html lang="pt-BR">
@@ -731,8 +733,16 @@ class GallerySimilarityScorer:
         self.gallery_count = int(gallery_embeddings.shape[0])
         self.duplicate_group_ids = self._build_duplicate_groups(self.thresholds.near_duplicate)
         self.duplicate_group_count = int(np.unique(self.duplicate_group_ids).size)
-        self.calibration_quantiles = self._calibrate_impostor_distribution(max(64, calibration_sample))
-        self.threshold_percent = 75.0
+        self.calibration = build_gallery_calibration(
+            self.gallery_embeddings,
+            self.subject_ids,
+            self.duplicate_group_ids,
+            top_k=self.aggregation_top_k,
+        )
+        self.impostor_max_scores = self.calibration.impostor_max_scores
+        self.clean_impostor_max_scores = self.calibration.impostor_max_scores
+        self.calibration_quantiles = self._calibration_summary()
+        self.threshold_percent = None
         self.min_det_score = 0.45
         self.min_face_area_ratio = 0.015
 
@@ -750,14 +760,17 @@ class GallerySimilarityScorer:
             return {
                 "ok": True,
                 "score_raw": score["best_cosine"],
-                "score": score["similarity_percent"] / 100.0,
+                "score": score["aggregate_relative_percent"] / 100.0,
                 "best_cosine": score["best_cosine"],
-                "best_match_similarity_percent": score["best_match_similarity_percent"],
-                "overall_gallery_similarity_percent": score["similarity_percent"],
+                "best_match_similarity_percent": score["best_relative_percent"],
+                "best_relative_percent": score["best_relative_percent"],
+                "overall_gallery_similarity_percent": score["aggregate_relative_percent"],
+                "aggregate_relative_percent": score["aggregate_relative_percent"],
                 "distinctiveness_percent": score["distinctiveness_percent"],
                 "uniqueness_percent": score["distinctiveness_percent"],
-                "similarity_percent": score["similarity_percent"],
+                "similarity_percent": score["aggregate_relative_percent"],
                 "similarity_label": score["similarity_label"],
+                "match_strength": score["match_strength"],
                 "percentile_rank": score["percentile_rank"],
                 "impostor_percentile": score["percentile_rank"],
                 "raw_impostor_percentile": score["raw_impostor_percentile"],
@@ -766,10 +779,8 @@ class GallerySimilarityScorer:
                     "false_match_rate_including_near_duplicates"
                 ],
                 "threshold_percent": self.threshold_percent,
-                "accepted": bool(score["similarity_percent"] >= self.threshold_percent),
-                "decision": "strong_visual_match"
-                if score["similarity_percent"] >= self.threshold_percent
-                else "no_strong_visual_match",
+                "accepted": score["match_strength"] in {"raridade_alta", "raridade_muito_alta"},
+                "decision": score["match_strength"],
                 "reference_image_match": bool(score["reference_image_match"]),
                 "det_score": float(result.det_score),
                 "source_det_score": float(result.det_score),
@@ -799,51 +810,47 @@ class GallerySimilarityScorer:
         score_top_indices = self._top_unique_indices(similarities, max(self.top_matches, self.aggregation_top_k))
         if score_top_indices.size == 0:
             score_top_indices = np.asarray([int(np.argmax(similarities))], dtype=np.int64)
-        top_n = min(self.top_matches, similarities.shape[0])
-        top_indices = np.argpartition(similarities, -top_n)[-top_n:]
-        top_indices = top_indices[np.argsort(similarities[top_indices])[::-1]]
+        top_indices = self._top_unique_indices(similarities, self.top_matches)
+        if top_indices.size == 0:
+            top_indices = np.asarray([int(np.argmax(similarities))], dtype=np.int64)
         top_values = similarities[score_top_indices]
         best_index = int(top_indices[0])
         best = float(similarities[best_index])
         top_matches = [self._match_payload(int(index), float(similarities[index])) for index in top_indices]
-        fmr_scores = self.clean_impostor_max_scores
-        raw_fmr_scores = self.impostor_max_scores
-        percentile_rank = self._percentile_rank(best, fmr_scores)
-        raw_impostor_percentile = self._percentile_rank(best, raw_fmr_scores)
-        estimated_false_match_rate = self._false_match_rate(best, fmr_scores)
-        raw_false_match_rate = self._false_match_rate(best, raw_fmr_scores)
         group_scores = self._group_max_scores(similarities)
         threshold_counts = self._threshold_counts(group_scores)
         topk_average = float(np.mean(top_values))
-        weighted_topk = self._weighted_average(top_values)
-        best_percent = self._display_percent(best)
-        topk_average_percent = self._display_percent(topk_average)
-        weighted_topk_percent = self._display_percent(weighted_topk)
-        density_percent = self._density_percent(group_scores, threshold_counts)
-        distinctiveness_percent = _clamp(100.0 - density_percent)
-        weights = self.score_weights.as_dict()
-        percentile_component = percentile_rank if percentile_rank is not None else 0.0
-        similarity_percent = (
-            weights["best_match"] * best_percent
-            + weights["weighted_top_k"] * weighted_topk_percent
-            + weights["gallery_density"] * density_percent
-            + weights["percentile"] * percentile_component
+        weighted_topk = self.calibration.weighted_topk(similarities, self.duplicate_group_ids)
+        density = self.calibration.density(similarities, self.duplicate_group_ids)
+        best_relative_percent = self.calibration.percentile(best, self.calibration.impostor_max_scores)
+        aggregate_relative_percent = self.calibration.percentile(
+            weighted_topk,
+            self.calibration.topk_leave_one_out_scores,
         )
-        similarity_percent = self._apply_similarity_floors(float(similarity_percent), best, best_percent)
+        density_relative_percent = self.calibration.percentile(
+            density,
+            self.calibration.density_leave_one_out_scores,
+        )
+        best_relative_percent = best_relative_percent if best_relative_percent is not None else 0.0
+        aggregate_relative_percent = aggregate_relative_percent if aggregate_relative_percent is not None else 0.0
+        density_relative_percent = density_relative_percent if density_relative_percent is not None else 0.0
+        distinctiveness_percent = _clamp(100.0 - density_relative_percent)
+        estimated_false_match_rate = self.calibration.false_match_rate(best)
         reference_image_match = bool(best >= self.thresholds.near_duplicate)
-        if reference_image_match:
-            similarity_percent = max(similarity_percent, 99.0)
         warnings = self._score_warnings(reference_image_match, threshold_counts)
         return {
             "best_cosine": best,
-            "best_match_similarity_percent": best_percent,
-            "similarity_percent": _clamp(similarity_percent),
-            "similarity_label": self._similarity_label(similarity_percent),
+            "best_match_similarity_percent": best_relative_percent,
+            "best_relative_percent": best_relative_percent,
+            "aggregate_relative_percent": aggregate_relative_percent,
+            "similarity_percent": aggregate_relative_percent,
+            "similarity_label": self._similarity_label(aggregate_relative_percent),
+            "match_strength": self._match_strength(estimated_false_match_rate),
             "distinctiveness_percent": distinctiveness_percent,
-            "percentile_rank": percentile_rank,
-            "raw_impostor_percentile": raw_impostor_percentile,
+            "percentile_rank": best_relative_percent,
+            "raw_impostor_percentile": best_relative_percent,
             "estimated_false_match_rate": estimated_false_match_rate,
-            "false_match_rate_including_near_duplicates": raw_false_match_rate,
+            "false_match_rate_including_near_duplicates": estimated_false_match_rate,
             "reference_image_match": reference_image_match,
             "nearest": top_matches[0],
             "top_matches": top_matches,
@@ -853,29 +860,25 @@ class GallerySimilarityScorer:
                 "weighted_top_k_cosine": weighted_topk,
             },
             "score_components": {
-                "best_match_percent": best_percent,
-                "top_k_average_percent": topk_average_percent,
-                "weighted_top_k_percent": weighted_topk_percent,
-                "gallery_density_percent": density_percent,
-                "percentile_percent": percentile_rank,
+                "best_relative_percent": best_relative_percent,
+                "aggregate_relative_percent": aggregate_relative_percent,
+                "top_k_average_cosine": topk_average,
+                "weighted_top_k_cosine": weighted_topk,
+                "gallery_density": density,
+                "gallery_density_percent": density_relative_percent,
+                "density_relative_percent": density_relative_percent,
                 "distinctiveness_percent": distinctiveness_percent,
-                "weights": weights,
             },
             "threshold_counts": threshold_counts,
             "warnings": warnings,
         }
 
     def _match_payload(self, index: int, cosine: float) -> dict[str, object]:
-        row = self.gallery.iloc[index]
         return {
             "match_id": index,
-            "path": str(row.get("path", "")),
-            "subject_id": str(row.get("subject_id", "")),
-            "quality": str(row.get("quality", "")),
-            "split": str(row.get("split", "")),
+            "subject_id": str(self.subject_ids[index]),
             "cosine": cosine,
-            "similarity_percent": self._display_percent(cosine),
-            "similarity_label": self._cosine_label(cosine),
+            "relative_percent": self.calibration.percentile(cosine, self.calibration.impostor_max_scores),
             "image_url": f"/api/reference/{index}",
         }
 
@@ -932,6 +935,40 @@ class GallerySimilarityScorer:
         if face_area / image_area < self.min_face_area_ratio:
             warnings.append("Rosto pequeno na imagem; envie um recorte frontal mais nitido.")
         return warnings
+
+    def _calibration_summary(self) -> dict[str, object]:
+        scores = self.calibration.impostor_max_scores
+        if scores.size == 0:
+            return self._empty_calibration_quantiles()
+        quantiles = np.quantile(scores, [0.50, 0.95, 0.99, 0.999])
+        q50, q95, q99, q999 = [float(value) for value in quantiles]
+        return {
+            "q50": q50,
+            "q95": q95,
+            "q99": q99,
+            "q999": q999,
+            "raw_q50": q50,
+            "raw_q95": q95,
+            "raw_q99": q99,
+            "raw_q999": q999,
+            "sample_size": int(scores.size),
+            "clean_sample_size": int(scores.size),
+            "near_duplicate_rate": 0.0,
+            "duplicate_group_count": int(self.duplicate_group_count),
+            "near_duplicate_threshold": float(self.thresholds.near_duplicate),
+        }
+
+    @staticmethod
+    def _match_strength(false_match_rate: float | None) -> str:
+        if false_match_rate is None:
+            return "calibracao_insuficiente"
+        if false_match_rate <= 0.001:
+            return "raridade_muito_alta"
+        if false_match_rate <= 0.01:
+            return "raridade_alta"
+        if false_match_rate <= 0.05:
+            return "raridade_moderada"
+        return "raridade_baixa"
 
     def _calibrate_impostor_distribution(self, calibration_sample: int) -> dict[str, object]:
         rng = np.random.default_rng(42)
@@ -1145,13 +1182,11 @@ class GallerySimilarityScorer:
     def _similarity_label(self, percent: float) -> str:
         if percent >= 90.0:
             return "very_high"
-        if percent >= self.threshold_percent:
+        if percent >= 50.0:
             return "high"
-        if percent >= 55.0:
+        if percent >= 10.0:
             return "medium"
-        if percent >= 35.0:
-            return "low"
-        return "very_low"
+        return "low"
 
     def _score_warnings(
         self,

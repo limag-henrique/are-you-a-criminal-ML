@@ -132,7 +132,7 @@ def test_gallery_similarity_uses_nearest_visual_neighbor(tmp_path) -> None:
 
     assert near["nearest"]["subject_id"] in {"a", "b"}
     assert near["best_cosine"] > far["best_cosine"]
-    assert len(near["top_matches"]) == 5
+    assert len(near["top_matches"]) == scorer.duplicate_group_count
     assert 0.0 <= near["estimated_false_match_rate"] <= 1.0
     assert near["nearest"]["cosine"] == near["best_cosine"]
     assert near["nearest"]["image_url"].startswith("/api/reference/")
@@ -230,7 +230,7 @@ def test_gallery_density_and_topk_raise_overall_similarity(tmp_path) -> None:
 
     assert np.isclose(sparse["best_cosine"], dense["best_cosine"], atol=1e-6)
     assert dense["raw_scores"]["weighted_top_k_cosine"] > sparse["raw_scores"]["weighted_top_k_cosine"]
-    assert dense["score_components"]["gallery_density_percent"] > sparse["score_components"]["gallery_density_percent"]
+    assert dense["score_components"]["gallery_density"] > sparse["score_components"]["gallery_density"]
     assert dense["similarity_percent"] > sparse["similarity_percent"]
 
 
@@ -277,7 +277,7 @@ def test_gallery_lookalike_cohort_increases_similarity_without_duplicate_match(t
 
     assert cohort["best_cosine"] == single["best_cosine"]
     assert cohort["threshold_counts"]["medium"]["count"] > single["threshold_counts"]["medium"]["count"]
-    assert cohort["score_components"]["gallery_density_percent"] > single["score_components"]["gallery_density_percent"]
+    assert cohort["score_components"]["gallery_density"] > single["score_components"]["gallery_density"]
     assert cohort["similarity_percent"] > single["similarity_percent"]
     assert cohort["reference_image_match"] is False
 
@@ -294,9 +294,37 @@ def test_duplicate_groups_do_not_inflate_gallery_density_counts(tmp_path) -> Non
 
     assert scorer.gallery_count == 5
     assert scorer.duplicate_group_count == 3
-    assert len(score["top_matches"]) == 5
+    assert len(score["top_matches"]) == scorer.duplicate_group_count
     assert score["threshold_counts"]["near_duplicate"]["count"] == 1
     assert score["reference_image_match"] is True
+
+
+def test_public_top_matches_are_duplicate_safe_and_do_not_expose_local_paths(tmp_path) -> None:
+    dim = 16
+    query = _axis(dim, 0)
+    duplicate = _cosine_vector(dim, 0, 1, 0.995)
+    second_group = _cosine_vector(dim, 0, 2, 0.82)
+    embeddings = np.vstack([query, duplicate, second_group, _axis(dim, 5), _axis(dim, 6)])
+    features_path, embeddings_path = _write_gallery(tmp_path, embeddings)
+    scorer = GallerySimilarityScorer(
+        features_path,
+        embeddings_path,
+        "buffalo_l",
+        -1,
+        640,
+        top_matches=3,
+    )
+
+    score = scorer.score_embedding(query)
+    top_matches = score["top_matches"]
+    returned_groups = {scorer.duplicate_group_ids[item["match_id"]] for item in top_matches}
+
+    assert len(top_matches) == len(returned_groups)
+    assert all(
+        set(item).isdisjoint({"path", "resolved_path", "aligned_path", "embedding"})
+        for item in top_matches
+    )
+    assert all("relative_percent" in item for item in top_matches)
 
 
 class _StubEmbedder:

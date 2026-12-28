@@ -20,6 +20,13 @@ A pontuacao nao deve ser interpretada como prova de identidade nem como
 probabilidade absoluta. Quando a imagem enviada ja existe nas referencias, o
 resultado pode chegar a 100% por comparacao quase identica com a propria imagem.
 
+## Aplicação pública de similaridade
+
+O pacote `criminalidadefacial/` contém a release WebP gerada localmente, a API
+privada em Container e o Worker de borda. A operação, o upload humano para R2,
+as variáveis necessárias no Goosley e os limites de não-deploy estão em
+[docs/criminalidadefacial-cloudflare.md](docs/criminalidadefacial-cloudflare.md).
+
 ## O que esta implementado
 
 - Leitura e validacao de `manifest.csv` com `path`, `subject_id`, `quality`,
@@ -124,9 +131,10 @@ referencias e retorna campos separados:
 
 - `best_cosine` e `best_match_similarity_percent`: similaridade da referencia
   mais proxima.
-- `similarity_percent` / `overall_gallery_similarity_percent`: score visual
-  final de 0 a 100, combinando melhor match, top-k ponderado, densidade de
-  referencias acima dos limiares e percentil contra impostores.
+- `similarity_percent` / `overall_gallery_similarity_percent`: alias de
+  compatibilidade para `aggregate_relative_percent`, o percentil empírico do
+  top-k da consulta contra a distribuição leave-one-out equivalente; não usa
+  pesos visuais nem pisos fixos.
 - `raw_scores`: cosines brutos de melhor match, media top-k e top-k ponderado.
 - `threshold_counts`: quantidade de referencias acima de `low`, `medium`,
   `high`, `very_high` e `near_duplicate`, contada por grupos de duplicatas
@@ -161,25 +169,20 @@ porque reduz variancia de deteccao/alinhamento e melhora robustez em imagens
 com pose, iluminacao e qualidade diferentes. O modelo nao e fine-tuned neste
 projeto.
 
-### Formula do score visual
+### Índices empiricamente calibrados
 
-`similarity_percent` e uma escala interpretavel, nao uma probabilidade. Ela
-combina:
+`aggregate_relative_percent` e uma escala relativa, nao uma probabilidade. Ele
+compara o top-k ponderado da consulta à distribuição leave-one-out de top-k da
+galeria, com um representante por grupo de duplicatas. O melhor candidato e a
+densidade ficam em campos distintos:
 
-- melhor cosine individual;
-- cosine medio do top-k e top-k ponderado;
-- densidade de referencias acima dos limiares configurados;
-- percentil contra a distribuicao impostora local, excluindo duplicatas quase
-  identicas quando possivel.
-
-Campos separados deixam claro o significado operacional:
-
-- `best_match_similarity_percent`: quao forte e o candidato mais proximo.
-- `overall_gallery_similarity_percent`: quao parecido o upload e com a galeria
-  como um todo.
-- `distinctiveness_percent`: quao pouco denso e o entorno facial na galeria.
-- `estimated_false_match_rate`: fracao de comparacoes impostoras de calibracao
-  com score igual ou maior que o melhor cosine.
+- `best_relative_percent`: percentil empírico conservador do melhor cosseno
+  contra máximos de falsos matches;
+- `aggregate_relative_percent`: posição relativa do conjunto de candidatos;
+- `distinctiveness_percent`: percentil inverso da densidade local, sem alterar
+  os dois índices anteriores;
+- `estimated_false_match_rate`: fração de máximos impostores maior ou igual ao
+  melhor cosseno.
 
 Os limiares de cosine podem ser ajustados no app:
 

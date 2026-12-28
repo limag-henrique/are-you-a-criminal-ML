@@ -1,0 +1,538 @@
+IA-usp
+Revisei a versão mais recente. Ela avançou de forma relevante em relação à anterior: **Proposição 2, OOF + bootstrap e sensibilidade do `group_id` já estão resolvidos**. O manuscrito agora tem um núcleo científico bem mais sólido. 
+
+Para **submissão a um periódico ACM de alto nível**, eu separaria o que ainda falta em três níveis.
+
+## Situação atual
+
+| Item                                             | Estado | Precisa mexer?                      |
+| ------------------------------------------------ | ------ | ----------------------------------- |
+| Proposição 1                                     | ✅      | Não                                 |
+| Proposição 2                                     | ✅      | Não                                 |
+| Separação validade de construto/critério/externa | ✅      | Não                                 |
+| Validação train-only                             | ✅      | Não                                 |
+| OOF por observação                               | ✅      | Não                                 |
+| Bootstrap hierárquico                            | ✅      | Pequena qualificação                |
+| Pseudorreplicação                                | ✅      | Não                                 |
+| Sensibilidade `group_id`                         | ✅      | **Corrigir uma inconsistência**     |
+| Ablação das regras de alvo                       | ❌      | **Sim — prioridade máxima**         |
+| FairFace pareado/replicado                       | ❌      | **Sim — prioridade máxima**         |
+| Outros algoritmos de clustering                  | ❌      | Muito recomendado                   |
+| `n_init` robusto                                 | ❌      | Muito recomendado                   |
+| Multiverse/specification curve                   | ❌      | Muito recomendado para alto impacto |
+| Segundo encoder                                  | ❌      | Desejável                           |
+| Literatura 2026 mais próxima                     | ⚠️     | Sim                                 |
+| Licenciamento/ética das imagens                  | ⚠️     | Sim                                 |
+| Transformação monografia → artigo                | ❌      | **Obrigatória**                     |
+
+O próprio texto ainda declara expressamente que **FairFace pareado, ablação, outros clusterings, segundo encoder e multiverse não foram executados**. 
+
+# 1. Corrigir imediatamente a discrepância AUC = 0,896 versus 0,979–0,984
+
+Este é o ponto que eu resolveria **antes de qualquer novo experimento**.
+
+O experimento principal reporta:
+
+$$
+ROC\text{-}AUC=0.896
+$$
+
+com IC 95% de 0,884–0,908. 
+
+Porém, a análise de sensibilidade do `group_id` afirma que, para limiares 0,995–0,9995:
+
+$$
+ROC\text{-}AUC=0.979\text{–}0.984.
+$$
+
+
+
+Isso é uma diferença enorme.
+
+Se a sensibilidade estivesse realmente repetindo **o mesmo protocolo principal alterando apenas `group_id`**, então o resultado em 0,999 deveria ficar aproximadamente compatível com 0,896.
+
+Pode haver uma explicação perfeitamente legítima:
+
+* CV diferente;
+* score diferente;
+* fitting no dataset inteiro;
+* target reconstruído diferentemente;
+* calibração diferente;
+* ausência de OOF;
+* outra seed;
+* outro valor de \(k\);
+* avaliação in-sample.
+
+Mas **ela precisa aparecer claramente no artigo**.
+
+Hoje um revisor pode perguntar:
+
+> “Por que a mesma configuração de `group_id = 0.999` produz AUC ≈ 0.98 numa análise e 0.896 na análise principal?”
+
+### Minha recomendação
+
+Idealmente faça a sensibilidade de `group_id` usando **exatamente o pipeline confirmatório principal**:
+
+$$
+threshold
+\rightarrow group\_id
+\rightarrow GroupKFold
+\rightarrow train\text{-}only\ clustering
+\rightarrow OOF
+\rightarrow AUC.
+$$
+
+Se a discrepância desaparecer, substitua os números.
+
+Se os dois experimentos tiverem objetivos realmente distintos, renomeie explicitamente a métrica/protocolo e explique por que **não são comparáveis**.
+
+**Status: obrigatório.**
+
+---
+
+# 2. Execute a ablação das regras de alvo
+
+Essa é atualmente a principal lacuna entre sua teoria e a demonstração empírica.
+
+Você já tem a Proposição 2:
+
+$$
+AUC(s_1,Y_1)=AUC(s_2,Y_2)=1
+$$
+
+com
+
+$$
+J(Y_1,Y_2)=0.
+$$
+
+Ela prova que **alta separabilidade não implica unicidade do alvo**. 
+
+Mas o artigo reconhece corretamente que:
+
+> “a Proposição 2 [...] não substitui uma ablação empírica”.
+
+
+
+Agora execute no corpus real:
+
+* largest;
+* compact;
+* separated;
+* central;
+* outlier;
+* random/control.
+
+O resultado principal deveria responder:
+
+$$
+N=\#\{\text{regras com AUC}>0.85\}
+$$
+
+e depois:
+
+$$
+J(Y_i,Y_j)
+$$
+
+entre essas regras.
+
+A pergunta científica poderosa passa a ser:
+
+> **Quantas definições substantivamente incompatíveis de “fenômeno” parecem simultaneamente boas segundo a métrica preditiva?**
+
+Isso liga perfeitamente a Proposição 2 ao mundo empírico.
+
+**Status: obrigatório para a versão que eu enviaria a periódico de alto impacto.**
+
+---
+
+# 3. Execute o FairFace pareado e replicado
+
+Este continua sendo o maior problema da parte demográfica.
+
+O desenho atual modifica simultaneamente:
+
+* composição;
+* identidade das fotografias;
+* amostragem;
+* inicialização.
+
+E o próprio artigo reconhece que isso impede isolar efeito de composição. 
+
+Além disso, o contraste específico com `Middle Eastern` continua local e não generalizável. O texto também admite isso explicitamente. 
+
+### Faça agora o desenho confirmatório
+
+Eu usaria:
+
+* 50–100 replicações;
+* núcleo comum máximo entre cenários;
+* complementos aleatórios independentes;
+* mesmas seeds;
+* mesmos \(k\);
+* perturbações simétricas das **sete categorias**.
+
+E estime algo como:
+
+$$
+Y_{r,c,s,k}
+=
+\mu+
+\alpha_c+
+u_r+
+v_s+
+w_k+
+\text{interações}+\epsilon.
+$$
+
+Para:
+
+* ARI;
+* Jaccard;
+* AUC;
+* PR-AUC;
+* prevalência;
+* tamanho do alvo.
+
+O resultado interessante não precisa ser “raça causa X”.
+
+Muito melhor é quantificar:
+
+> **quanto da variabilidade estrutural decorre de composição, quanto de amostragem e quanto das escolhas computacionais.**
+
+Isso combina muito melhor com a tese do artigo.
+
+**Status: obrigatório se o FairFace continuar como uma contribuição central.**
+
+Alternativamente, se você não quiser executar isso, eu reduziria drasticamente o peso do FairFace no paper e o apresentaria apenas como análise exploratória complementar.
+
+---
+
+# 4. Faça pelo menos uma robustez contra MiniBatchKMeans
+
+O artigo continua condicionado ao MiniBatchKMeans. 
+
+Hoje o revisor pode argumentar:
+
+> “Talvez o resultado seja simplesmente uma característica de MiniBatchKMeans com `n_init=3`.”
+
+Eu faria um teste compacto:
+
+| Algoritmo       |                   `n_init` |
+| --------------- | -------------------------: |
+| MiniBatchKMeans |              3, 10, 20, 50 |
+| KMeans          |                 10, 20, 50 |
+| GMM             | configurações equivalentes |
+
+Não precisa transformar o artigo numa comparação de clustering.
+
+Você só precisa verificar se:
+
+$$
+\text{alta separabilidade}+\text{baixa estabilidade}
+$$
+
+continua aparecendo quando remove uma escolha particularmente conveniente do pipeline.
+
+Se sim, a crítica “é só MiniBatchKMeans” perde muita força.
+
+**Status: fortemente recomendado.**
+
+---
+
+# 5. Multiverse agora tem potencial para ser o resultado mais forte do paper
+
+Depois da ablação e dos algoritmos, você já terá praticamente toda a infraestrutura.
+
+Monte:
+
+$$
+\text{algorithm}
+\times
+k
+\times
+n_{\text{init}}
+\times
+target\ rule
+\times
+seed
+\times
+representation.
+$$
+
+Então identifique todas as especificações com, por exemplo:
+
+$$
+AUC>0.85.
+$$
+
+E calcule a incompatibilidade entre os respectivos alvos.
+
+O resultado central poderia ser algo conceitualmente como:
+
+> “Muitas especificações plausíveis apresentam AUC elevada, mas produzem conjuntos-alvo quase disjuntos.”
+
+Esse resultado seria empiricamente muito mais contundente que simplesmente dizer que clustering é sensível à seed.
+
+Ele demonstra **multiplicidade de conclusões aparentemente bem suportadas**.
+
+Para mim:
+
+**ablação → resolve uma crítica.**
+
+**multiverse → cria uma contribuição de alto impacto.**
+
+---
+
+# 6. Segundo encoder: útil, mas eu não bloquearia a submissão por isso
+
+Hoje ArcFace domina todo o espaço.
+
+PCA-64 não é representação independente; continua sendo uma transformação de ArcFace.
+
+Um segundo encoder permitiria testar:
+
+$$
+Z_1=f_{\text{ArcFace}}(X)
+$$
+
+versus
+
+$$
+Z_2=f_{\text{Encoder2}}(X).
+$$
+
+E então:
+
+$$
+J(h(Z_1),h(Z_2)).
+$$
+
+Se a suposta estrutura mudar radicalmente, você obtém evidência adicional de que o “fenômeno” depende da representação.
+
+É um experimento excelente.
+
+Mas, se houver limite de tempo/computação:
+
+> **eu faria ablação, FairFace pareado e clustering antes do segundo encoder.**
+
+---
+
+# 7. Qualifique ligeiramente o bootstrap
+
+A parte estatística melhorou bastante.
+
+Você agora tem OOF preservado e ICs:
+
+* ROC-AUC 0,896, IC 0,884–0,908;
+* PR-AUC 0,348, IC 0,315–0,394;
+* Brier 0,043, IC 0,040–0,047.
+
+
+
+Isso está muito melhor.
+
+Só deixaria explícito se as 2.000 reamostragens:
+
+**A)** refazem todo o fitting/clustering;
+
+ou
+
+**B)** reamostram as previsões OOF já produzidas.
+
+Se for B, o IC é condicionado aos modelos ajustados e **não captura integralmente a incerteza de treinamento/configuração**.
+
+Isso não invalida o IC.
+
+Só precisa ser dito corretamente.
+
+---
+
+# 8. Atualizar trabalhos relacionados ainda está pendente
+
+O artigo possui uma revisão bibliográfica sólida, mas ainda falta posicionamento contra literatura muito próxima surgida recentemente.
+
+Especialmente trabalhos sobre:
+
+* validade de construto em embeddings;
+* geometria de embeddings como proxy de medidas sociais;
+* fisiognomia algorítmica;
+* indeterminação de medidas computacionais.
+
+Eu particularmente adicionaria *The Proxy Presumption / Construct Validity Protocol*, porque ele está intelectualmente muito próximo da sua tese.
+
+O objetivo não é apenas citá-lo.
+
+Você precisa responder explicitamente:
+
+> **O que seu artigo acrescenta?**
+
+Uma boa diferenciação seria:
+
+* alvo gerado endogenamente;
+* prova formal;
+* não unicidade formal;
+* validação train-only;
+* estabilidade;
+* specification multiplicity;
+* cadeia de seleção;
+* demonstração facial executável.
+
+Isso torna a reivindicação de novidade muito mais precisa.
+
+---
+
+# 9. A questão do dataset ainda precisa de decisão antes da submissão
+
+A declaração atual afirma que as 9.584 imagens estão publicadas no Kaggle como CC0 e provêm de FBI, Interpol e polícias brasileiras. 
+
+Sua discussão ética é cuidadosa, mas ainda existe uma questão separada:
+
+> você possui direito para relicenciar todas essas fotografias como CC0?
+
+Essa questão não é respondida apenas porque as imagens eram publicamente acessíveis.
+
+Antes da submissão eu faria uma auditoria de:
+
+* origem da imagem;
+* copyright/licença da página original;
+* autorização para redistribuição;
+* necessidade científica de redistribuir;
+* política de remoção.
+
+Se a resposta for incerta, a solução mais segura é:
+
+**não redistribuir as fotografias.**
+
+Disponibilizar:
+
+* código;
+* hashes;
+* manifests pseudonimizados;
+* metadata não identificável;
+* artefatos agregados;
+* instruções de reconstrução quando legalmente permitidas.
+
+Isso pode inclusive tornar a seção ética mais forte.
+
+---
+
+# 10. A declaração de IA não está pronta para uma submissão real
+
+Atualmente ela termina literalmente dizendo:
+
+> “Esta declaração deve ser reavaliada pelo autor diante da política vigente do local de submissão.”
+
+
+
+Isso é claramente uma nota interna e deve desaparecer da versão submetida.
+
+A declaração definitiva precisa obedecer **à política específica do periódico**.
+
+Além disso, não deixe formulações editoriais como:
+
+* “deve ser reavaliada”;
+* “nos documentos fornecidos”;
+* comentários sobre processo de elaboração.
+
+A versão final deve parecer um manuscrito concluído, não um relatório de auditoria da produção do manuscrito.
+
+---
+
+# 11. A monografia ainda precisa virar um artigo de periódico
+
+Este é um trabalho editorial grande.
+
+A versão atual ainda se identifica explicitamente como:
+
+> **“Monografia técnico-científica independente — 1ª edição”**
+
+
+
+Ela também contém:
+
+* ficha catalográfica;
+* ISBN;
+* DOI da monografia;
+* “Como citar”;
+* listas de figuras/tabelas;
+* sumário;
+* longa arqueologia histórica;
+* apêndice extenso.
+
+Isso é apropriado para technical report.
+
+Não é a estrutura que eu usaria para um artigo internacional de alto impacto.
+
+### Eu manteria dois documentos
+
+**Documento 1 — Technical Report**
+
+Esta monografia de 47 páginas.
+
+**Documento 2 — Journal Paper**
+
+Uma versão nova, provavelmente em inglês, centrada em:
+
+1. Introduction
+2. Related Work
+3. Endogenous Separability Framework
+4. Data and Sociotechnical Selection
+5. Experimental Design
+6. Results
+7. Discussion
+8. Limitations
+9. Ethical Considerations
+10. Conclusion
+
+O paper deve citar/usar o technical report conforme a política de anonimização/publicação prévia da revista escolhida.
+
+---
+
+# O que já considero encerrado
+
+Eu não gastaria mais tempo revisitando:
+
+* Proposição 1;
+* Proposição 2;
+* distinção construct/criterion/external validity;
+* train-only;
+* leakage audit;
+* OOF;
+* bootstrap básico;
+* `group_id` como heurística;
+* pseudorreplicação das 60.045 comparações;
+* redução para três RQs;
+* redução para três contribuições.
+
+A parte de estabilidade agora inclusive declara corretamente que as comparações pareadas são **descritivas e não unidades experimentais independentes**. 
+
+Isso está bem resolvido.
+
+---
+
+# Checklist final que eu usaria
+
+Para **poder enviar com segurança científica**, faltam essencialmente:
+
+1. **resolver 0,896 vs 0,979–0,984**;
+2. **executar ablação das regras de alvo**;
+3. **executar FairFace pareado/replicado ou rebaixá-lo para resultado exploratório**;
+4. **verificar licenciamento/redistribuição do dataset**;
+5. **converter a monografia em journal paper e adequar às regras do periódico**.
+
+Para **maximizar chance de publicação de alto impacto**, eu acrescentaria:
+
+6. KMeans + `n_init`;
+7. multiverse/specification curve;
+8. atualização forte de related work;
+9. segundo encoder, se houver recursos.
+
+Minha avaliação atual é que **o trabalho principal já deixou a fase de “corrigir defeitos básicos”**. Agora a decisão é onde encerrar a expansão experimental.
+
+Eu considero **1–5 necessários**.
+Considero **6–8 a diferença entre um manuscrito bom e uma submissão particularmente forte**.
+O **segundo encoder é bônus**, não condição.
+
+Há apenas uma informação que falta para eu fazer o checklist **editorial exato**: qual é a revista/periódico pretendido. Se você me disser o nome — por exemplo, uma revista ACM específica — consigo verificar página por página o que é **obrigatório pela revista**, o que é só melhoria científica e o que deve ser removido antes do upload.
