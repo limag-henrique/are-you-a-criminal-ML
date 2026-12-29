@@ -1,7 +1,6 @@
 % !TEX program = xelatex
-% Weizenbaum Conference 2027 — Anonymized Extended Abstract (max. 5,500 characters PDF)
-% Double-blind. Zero author/institution metadata, zero prior-publication/ISBN mentions.
-% Style adapted from Revisao_TEA (sbc-template.sty) to Weizenbaum 2027 A4/Times specs.
+% Weizenbaum Conference 2027 — Anonymized Extended Abstract (max. 5,500 chars PDF)
+% Post-review revision (Track 3: Democratic Sovereignty). Double-blind.
 \documentclass[10pt,a4paper]{article}
 \usepackage{sbc-weizenbaum}
 \geometry{a4paper,top=1.75cm,left=2.2cm,right=1.75cm,bottom=1.75cm,footskip=0.85cm}
@@ -9,54 +8,56 @@
 \setlength{\parskip}{3.5pt plus 1pt minus 0.5pt}
 
 \hypersetup{
-  pdftitle={What a Wanted List Can Tell Us: Auditing Face-Based Crime Claims},
-  pdfkeywords={democratic oversight, wanted notices, measurement validity, biometric auditing, digital sovereignty}
+  pdftitle={When High AUC Means Little: Auditing Face-Based Crime Claims for Democratic Oversight},
+  pdfkeywords={democratic sovereignty, epistemic contestability, wanted notices, measurement validity, AI auditing}
 }
 
 \begin{document}
 \thispagestyle{plain}
 \justifying
 
-\weiztitle{What a Wanted List Can Tell Us: Auditing Face-Based Crime Claims}
+\weiztitle{When High AUC Means Little: Auditing Face-Based Crime Claims for Democratic Oversight}
 \weizblind{Anonymized for double-blind review}
-\weizkeywords{democratic oversight, wanted notices, measurement validity, biometric auditing, digital sovereignty}
+\weizkeywords{democratic sovereignty, epistemic contestability, wanted notices, measurement validity, AI auditing}
 
-\section{Context}
-When a face score is offered as evidence of criminality or risk, reviewers must ask what the system was tested to predict. Democratic digital sovereignty requires that outsiders can inspect and contest such claims (Pohle and Thiel 2020), not merely trust a high number. In Europe, EU AI Act Article~5(1)(d), applicable since February 2025, bans offense-risk assessments based solely on profiling or personal traits, allowing AI only to aid fact-based human judgments (European Union 2024). We connect three strands of evidence: official wanted-notice rules, an archival pipeline audit with a controlled paired test, and a five-question oversight guide.
+\section{Epistemic Contestability and Sovereignty}
+Face-based crime claims raise a governance question, not merely a technical bug: authorities choose who becomes visible, pipelines turn administrative categories into computational labels, and high internal scores create unearned epistemic authority. Following Pohle and Thiel (2020), we center democratic sovereignty on \textit{epistemic contestability}: outsiders' practical capacity to inspect and challenge algorithmic evidence. In Europe, EU AI Act Article~5(1)(d) (since Feb.\ 2025) bans individual offense-risk assessment based solely on profiling or personality traits, exempting only support for fact-based human assessments (European Union 2024). Extending Bowyer et al.\ (2020), Jacobs and Wallach (2021), D'Amour et al.\ (2022), and Coston (2026), we link notice curation, own-label instability, and an evidentiary test complementing Radiya-Dixit and Neff's (2023) legal-ethical police audits.
 
-\section{Data and Methods}
-We coded public rules (Dec.\ 2026) for three wanted-notice programs: Brazil's Captura (Portaria MJSP 570/2023, amended 1.054/2025), EU ENFAST/Most Wanted (Europol 2026), and INTERPOL Red Notices (INTERPOL n.d., RPD 2025). We audited an archival pipeline on 9,482 usable 512-D face vectors (9,584 rows; 102 dropped), grouped into 9,422 probable-duplicate clusters (cosine $\geq$ 0.999). Source shares and legacy counts remain unresolved, with no conduct outcome. Over five grouped folds (zero overlap, train-only fits), it formed 64 clusters, labeled the largest positive, and scored held-out faces by cosine proximity to its centroid. We checked a separate stability suite (611 runs; 29,717 pairs) and a Voronoi distance-to-boundary variant. Without biometrics, we ran a config-locked, deterministic paired test on 6,000 generated 64-D vectors (3,000 groups $\times$ 2 copies; \textit{MiniBatchKMeans}, \textit{n\_init}=1, \textit{max\_iter}=8; 20 repeats $\times$ 5 folds), fixing seed and split while shuffling training order. Ranking uses ROC-AUC (chance = 0.5); overlap uses Jaccard.
+\section{Rules, Provenance, and Design}
+We coded official rules (Dec.\ 2026; AI-assisted independent second pass agreed on core fields) for Brazil's Captura (Portaria MJSP 570/2023, amended 1.054/2025), EU ENFAST/Most Wanted (Doc.\ 15382/10; Europol 2026), and INTERPOL Red Notices (RPD 2025). We audited a \textit{legacy face-embedding archive of incompletely documented provenance}: 9,584 rows yielded 9,482 usable 512-D vectors (102 dropped), grouped into 9,422 probable-duplicate clusters (cosine $\geq$ 0.999). Links to the three notice programs, source shares, legacy counts, and raw-input authorization are unverified, with no conduct outcome. Read-only checks replayed five grouped folds (train-only fits; cosine to largest-cluster centroid), a Voronoi-margin variant, and a separate stability suite (611 runs; 29,717 pairs). Using zero biometrics and pre-declared thresholds (AUC $\geq$ 0.85, $|\Delta|\leq 0.02$, Jaccard $\leq$ 0.10), we ran 20 order-swap pairs ($\times$5 folds) on 6,000 generated 64-D vectors across four settings: \textit{MiniBatchKMeans} (1/8, 3/100, 10/100) and full \textit{KMeans} (10/300). Each fit scores its \textit{own} cluster label---internal recovery, not external prediction.
 
 \section{Findings}
-\textbf{Selective rules.} All three programs publish curated, multi-status lists, not crime samples. Captura uses judicial eligibility, a risk matrix, and state quotas (up to eight nominations each). ENFAST publishes high-profile profiles of charged and convicted persons. INTERPOL seeks provisional arrest for prosecution or sentencing, issues notices (not arrest warrants), and keeps most non-public (INTERPOL n.d.).
+\textbf{Curated rules.} All three programs publish selective, multi-status lists, not crime samples: Captura caps nominations at 8 per unit (216 max); ENFAST curates suspects and convicts; INTERPOL seeks arrest for prosecution ($\geq$2-yr max penalty) or sentencing ($\geq$6 mos), issues notices (not warrants), and keeps most non-public.
 
-\textbf{Archive audit.} Cosine scoring recovered its own label at mean fold ROC-AUC 0.896 (0.882--0.904; cond.\ 95\% CI 0.884--0.908) and AP 0.348 (prev.\ 0.054), replayed within $3.13\times10^{-9}$. In the separate stability suite (4,950 pairs, $k=64$), median ARI was 0.085 and median Jaccard 0.004 (IQR 0--0.047): 37.2\% shared zero records, 92.4\% $\leq$ 0.10. Worse, the Voronoi-margin score encoded the label directly (score $>$ 0 $\equiv$ label; raw fold AUC 1.000; grouped pooled calibrated AUC 0.979 only from fold scaling).
+\textbf{Legacy archive.} Cosine scoring recovered its own label at mean fold ROC-AUC 0.896 (0.882--0.904; conditional, non-independent 5-fold CI 0.884--0.908; AP 0.348, prev.\ 0.054), replayed within $3.13\times10^{-9}$. In the separate 64-cluster seed suite (4,950 pairs), median positive-set overlap (Jaccard) was 0.004 (IQR 0--0.047; 37.2\% zero; ARI 0.085). Voronoi scoring encoded its label tautologically (raw fold AUC 1.000; grouped calibrated 0.979).
 
-\textbf{Paired test.} Shuffling training order on generated vectors gave 20/20 pairs with both AUCs $\geq$ 0.85, $|\Delta\text{AUC}| \leq 0.02$, and Jaccard $\leq$ 0.10 (Fig.~1). Median AUC was 0.991 (max $|\Delta\text{AUC}|$ 0.006); median Jaccard was 0.009 (IQR 0--0.014; max 0.041), near chance (0.010). Against 499 random group labels (repeat~0), frozen scores hit chance (mean 0.498; 95\% 0.430--0.577). Swapping cluster 0 vs.\ 1 (10,000-row check) scored 1.000 each, zero overlap.
+\textbf{Synthetic robustness.} All \textbf{80/80} order-swap pairs passed across all four configs (Fig.~1). \textit{MiniBatchKMeans} hit median AUC 0.990--0.991 and Jaccard 0.008--0.009 (max 0.025--0.052). Full \textit{KMeans} (10/300) was \textit{even less stable}: median AUC 0.993 (max $|\Delta|$ 0.006), Jaccard 0.004 (IQR 0--0.017; max 0.020; 10/20 zero). Matched-size hypergeometric random overlap (ignoring grouping/fold prevalence) was 0.009--0.010; no equivalence is claimed. Frozen scores vs.\ 499 random group labels (repeat~0) hit chance (mean 0.498; 95\% 0.430--0.577).
 
-\section{Oversight and Limits}
-High internal scores lend unearned authority, extending critiques of shortcuts (Bowyer et al.\ 2020), proxies (Coston 2026; Jacobs and Wallach 2021), underspecification (D'Amour et al.\ 2022), and police audits (Radiya-Dixit and Neff 2023). Reviewers should ask: (1) What outcome and use are claimed? (2) Who selected and omitted records? (3) Does an independent outcome validate it? (4) Do duplicate-safe, paired tests confirm stability? (5) Can outsiders inspect and contest it? On three claim types, this rejects wanted notices as guilt and cluster scores as offense risk, advancing only narrow, verified identity-match claims to review. Limits: single-coder rules, missing source lineage, synthetic tests (no human/demographic claims); no photos, names, or vectors shared.
+\section{Proposed Framework and Ethics}
+Our proposed five-dimension framework (not yet user-tested) asks: (1)~\textit{Construct validity}: what is measured? (reject unsupported reading); (2)~\textit{Provenance}: who selected/omitted records? (restrict scope); (3)~\textit{Independent evidence}: external outcome? (reject predictive claim); (4)~\textit{Stability}: survives perturbations? (reject robustness); (5)~\textit{Contestability}: inspectable and challengeable? (flag accountability deficit). \textbf{Ethics:} No formal ethics approval/exemption is claimed, no new biometric fits ran, and this work neither builds nor endorses crime prediction. No photos, names, or vectors are shared---only synthetic code and aggregates.
 
 \clearpage
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.98\textwidth]{figures/fig1_weizenbaum2027.png}
-  \caption{High AUC can hide chance overlap. (A) 20 generated pairs; (B) archive vs.\ generated (*separate runs). Source: author(s).}
-  \label{fig:ranking-overlap}
+  \caption{Own-label recovery vs.\ positive-set overlap (Jaccard). (A)~80 synthetic pairs (4 configs). (B)~Legacy archive (*separate runs) vs.\ synthetic controls. Source: author(s).}
+  \label{fig:main}
 \end{figure}
 
 \section{References}
-{\fontsize{8.5}{10.5}\selectfont
+{\fontsize{8.1}{10.0}\selectfont
 \begin{chicagoRefs}
-\item Bowyer, K.\ W., M.\ C.\ King, W.\ J.\ Scheirer, and K.\ Vangara. 2020. ``The `Criminality from Face' Illusion.'' \textit{IEEE Trans.\ Technol.\ Soc.}\ 1 (4): 175--83.
-\item Coston, A. 2026. ``Falsifying Discriminant Validity of Predictive Algorithms.'' \textit{FAccT '26}. doi:10.1145/3805689.3812310.
-\item D'Amour, A., K.\ Heller, D.\ Moldovan, et al. 2022. ``Underspecification Presents Challenges for Credibility in Modern Machine Learning.'' \textit{JMLR} 23 (226): 1--61.
-\item European Union. 2024. Regulation (EU) 2024/1689 (AI Act), Art.\ 5(1)(d).
-\item Europol. 2026. ``EU Most Wanted.'' europol.europa.eu/how-we-work/eu-most-wanted.
-\item INTERPOL. n.d. ``Red Notices.'' Accessed Dec.\ 28, 2026. interpol.int/How-we-work/Notices/Red-Notices.
+\item Bowyer, K.\ W., et al. 2020. ``The `Criminality from Face' Illusion.'' \textit{IEEE Trans.\ Technol.\ Soc.}\ 1 (4): 175--83.
+\item Brazil. 2023. Portaria MJSP 570/2023 (am.\ 1.054/2025). MJSP.
+\item Coston, A. 2026. ``Falsifying Discriminant Validity.'' \textit{FAccT '26}, 3105--28.
+\item D'Amour, A., et al. 2022. ``Underspecification.'' \textit{JMLR} 23 (226): 1--61.
+\item EU. 2010. Council Resolution on ENFAST, Doc.\ 15382/10.
+\item EU. 2024. Reg.\ (EU) 2024/1689 (AI Act), Art.\ 5(1)(d).
+\item Europol. 2026. ``EU Most Wanted.'' europol.europa.eu.
+\item INTERPOL. 2025. \textit{Rules on Processing of Data}, III/IRPD/GA/2011.
 \item Jacobs, A.\ Z., and H.\ Wallach. 2021. ``Measurement and Fairness.'' \textit{FAccT '21}, 375--85.
 \item Pohle, J., and T.\ Thiel. 2020. ``Digital Sovereignty.'' \textit{Internet Policy Rev.}\ 9 (4): 1--19.
-\item Radiya-Dixit, E., and G.\ Neff. 2023. ``A Sociotechnical Audit.'' \textit{FAccT '23}, 1334--46.
+\item Radiya-Dixit, E., and G.\ Neff. 2023. ``A Sociotechnical Audit: Assessing Police Use of Facial Recognition.'' \textit{FAccT '23}, 1334--46.
 \end{chicagoRefs}
 }
 

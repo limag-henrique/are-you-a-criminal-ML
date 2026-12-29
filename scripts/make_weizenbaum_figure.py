@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
-"""Generate publication-quality two-panel Figure 1 for Weizenbaum 2027.
+"""Generate publication-grade Figure 1 for Weizenbaum Conference 2027.
 
-Uses ONLY aggregate verified statistics and zero-biometric generated-vector
-results. Zero photographs, zero individual records, zero relinking risk.
+Editorial print aesthetic (pure white paper canvas, warm lithographic charcoal
+ink + single deep crimson accent, high data-ink ratio, connected dumbbell gap
+plot + uncluttered paired-run zoom, plain-language labels).
+
+Zero photographs, zero personal records, zero relinking risk.
 """
 from __future__ import annotations
 
@@ -12,87 +15,53 @@ from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.patches import Rectangle
 from matplotlib.lines import Line2D
 import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
+SENS_DIR = ROOT / "artifacts" / "weizenbaum_2027_synthetic_sensitivity"
 GEN_DIR = ROOT / "artifacts" / "weizenbaum_2027_generated_audit"
 ARCH_PATH = ROOT / "artifacts" / "weizenbaum_2027_archival_check" / "archival_verification.json"
-OUT_PATH = ROOT / "docs" / "manuscript" / "fig1_weizenbaum2027.png"
+OUT_DIR = ROOT / "docs" / "manuscript" / "figures"
 
 
 def main() -> None:
+    all_pairs = pd.read_csv(SENS_DIR / "all_config_pairs.csv")
+    sens = json.loads((SENS_DIR / "synthetic_sensitivity_results.json").read_text(encoding="utf-8"))
     sci = json.loads((GEN_DIR / "scientific_results.json").read_text(encoding="utf-8"))
     arch = json.loads(ARCH_PATH.read_text(encoding="utf-8"))
-    pairs = pd.DataFrame(sci["pairs"])
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+
+    # Editorial 2-ink print palette: warm charcoal ink + stone grays + deep crimson
+    ink = "#1C1917"
+    crimson = "#9B2226"
+    stone_dark = "#57534E"
+    stone_mid = "#A8A29E"
+    stone_light = "#E7E5E4"
+    band_fill = "#F4F3F0"
 
     plt.rcParams.update({
-        "font.family": "serif",
-        "font.serif": ["Times New Roman", "DejaVu Serif"],
-        "font.size": 8.5,
-        "axes.titlesize": 9.5,
-        "axes.labelsize": 8.5,
-        "axes.edgecolor": "#4A5568",
-        "axes.linewidth": 0.7,
+        "font.family": "sans-serif",
+        "font.sans-serif": ["Arial", "Helvetica", "DejaVu Sans"],
+        "font.size": 8.0,
+        "axes.edgecolor": ink,
+        "axes.linewidth": 0.65,
+        "xtick.color": stone_dark,
+        "ytick.color": ink,
+        "text.color": ink,
         "figure.facecolor": "white",
-        "axes.facecolor": "#FAFBFD",
+        "axes.facecolor": "white",
+        "pdf.fonttype": 42,
+        "ps.fonttype": 42,
     })
 
     fig, (ax1, ax2) = plt.subplots(
-        1, 2, figsize=(6.35, 3.0), dpi=300,
-        gridspec_kw={"width_ratios": [1.0, 1.18], "wspace": 0.46}
+        1, 2, figsize=(7.05, 3.55), dpi=300,
+        gridspec_kw={"width_ratios": [1.34, 1.0], "wspace": 0.28}
     )
 
-    # Colors: sober editorial palette (slate, deep teal, muted coral)
-    teal = "#0E6B78"
-    coral = "#B84736"
-    slate = "#3B4A59"
-    muted = "#7B8A99"
-    shade = "#FCECE9"
-
-    # --- Panel A: Same-record paired repeats (generated vectors) ---
-    ax1.add_patch(Rectangle((0.0, 0.85), 0.10, 0.15, facecolor=shade, edgecolor="none", alpha=0.90, zorder=0))
-    min_auc = np.minimum(pairs["auc_canonical"], pairs["auc_permuted"])
-    ax1.scatter(
-        pairs["jaccard"], min_auc,
-        s=30, color=coral, edgecolor="white", linewidth=0.5, alpha=0.92, zorder=3
-    )
-    hg_med = float(sci["primary_summary"]["hg_exact_expected_jaccard_median"])
-    ax1.axvline(hg_med, color=slate, linestyle="--", linewidth=0.9, zorder=2)
-    ax1.text(
-        hg_med + 0.003, 0.725, f"Chance\noverlap\n({hg_med:.3f})",
-        fontsize=6.6, color=slate, va="center", ha="left", linespacing=1.15
-    )
-    ax1.axhline(0.85, color=muted, linestyle=":", linewidth=0.8, zorder=1)
-    ax1.axvline(0.10, color=muted, linestyle=":", linewidth=0.8, zorder=1)
-
-    ax1.text(
-        0.056, 0.910, "20/20 pairs:\nAUC ≥ 0.85, |ΔAUC| ≤ 0.02\nJaccard ≤ 0.10",
-        fontsize=6.2, color=coral, fontweight="bold", ha="center", va="center",
-        linespacing=1.22
-    )
-    # Show repeat-0 null band on bottom
-    null_info = sci["group_level_null_repeat0"]
-    ax1.axhspan(null_info["q025_auc"], null_info["q975_auc"], color="#DCE5EC", alpha=0.65, zorder=0)
-    ax1.axhline(null_info["mean_auc"], color=teal, linestyle="-.", linewidth=0.9, zorder=2)
-    ax1.text(
-        0.132, null_info["q975_auc"] + 0.012,
-        f"Unrelated group label\n(mean {null_info['mean_auc']:.3f}; 95% 0.430–0.577)",
-        fontsize=6.0, color=teal, ha="right", va="bottom", linespacing=1.15
-    )
-
-    ax1.set_xlim(-0.005, 0.136)
-    ax1.set_ylim(0.38, 1.03)
-    ax1.set_xlabel("Held-out set overlap (Jaccard)")
-    ax1.set_ylabel("Lower of paired ROC-AUCs")
-    ax1.set_title("A. Generated vectors (same records)", loc="left", fontweight="bold", pad=7)
-    ax1.grid(axis="both", color="#E2E8F0", linewidth=0.5, zorder=0)
-    ax1.spines["top"].set_visible(False)
-    ax1.spines["right"].set_visible(False)
-
-    # --- Panel B: Ranking vs. overlap across evidence arms ---
+    # Pull verified statistics
     p_auc = arch["primary_oof"]["mean_fold_metrics"]["roc_auc"]
     p_min = arch["primary_oof"]["mean_fold_metrics"]["roc_auc_min"]
     p_max = arch["primary_oof"]["mean_fold_metrics"]["roc_auc_max"]
@@ -100,86 +69,197 @@ def main() -> None:
     s_q25 = arch["stability_pairwise"]["k64_jaccard_q25"]
     s_q75 = arch["stability_pairwise"]["k64_jaccard_q75"]
     v_cal = arch["voronoi_tautology_checks"][1]["pooled_calibrated_auc"]
-    g_auc = float(sci["primary_summary"]["auc_canonical_median"])
-    g_jac = float(sci["primary_summary"]["jaccard_median"])
-    g_q25 = float(sci["primary_summary"]["jaccard_q25"])
-    g_q75 = float(sci["primary_summary"]["jaccard_q75"])
+
+    cfg_map = {c["config_id"]: c for c in sens["configs"]}
+    km_c = cfg_map["kmeans_n10_i300"]
+    mbk_c = cfg_map["mbk_n1_i8"]
+    null_info = sci["group_level_null_repeat0"]
     n_auc = float(null_info["mean_auc"])
+    n_lo = float(null_info["q025_auc"])
+    n_hi = float(null_info["q975_auc"])
 
+    # =========================================================================
+    # PANEL A: Connected dumbbell / gap plot (Overlap vs. Score on 0–1 scale)
+    # =========================================================================
+    y = np.array([0.0, 1.05, 2.05, 3.45, 4.45])
     labels = [
-        "Unrelated group label\n(499 draws, repeat 0)",
-        "Generated vectors\n(20 order-swap pairs)",
-        "Wanted-list corpus*\n(cosine / separate seeds)",
-        "Wanted-list corpus\n(Voronoi margin score)",
+        "Unrelated label\n(499 random draws)",
+        "Mini-Batch K-Means\n(60 shuffled pairs)",
+        "Full K-Means\n(20 shuffled pairs)",
+        "Archived faces*\n(cosine score)",
+        "Archived faces\n(margin tautology)",
     ]
-    y = np.arange(len(labels))
-    h = 0.34
 
-    aucs = [n_auc, g_auc, p_auc, 1.0]
+    for xv in [0.0, 0.25, 0.75, 1.0]:
+        ax1.axvline(xv, color=stone_light, linewidth=0.55, zorder=0)
+    ax1.axvline(0.50, color=stone_mid, linestyle=":", linewidth=0.85, zorder=0)
 
-    ax2.barh(y + h / 2, aucs, height=h, color=teal, alpha=0.92, label="ROC-AUC (ranking)")
-    # Overlay pooled calibrated marker for Voronoi row
-    ax2.plot([v_cal], [y[3] + h / 2], marker="D", markersize=4.2, color="white",
-             markeredgecolor=slate, markeredgewidth=0.9, zorder=5)
-    # Draw valid Jaccard bars (tiny values visible with minimum edge marker)
-    for yi, jv, q1, q3 in [(1, g_jac, g_q25, g_q75), (2, s_jac, s_q25, s_q75)]:
-        ax2.barh(yi - h / 2, max(jv, 0.010), height=h, color=coral, alpha=0.92,
-                 label="Median Jaccard (overlap)" if yi == 1 else None)
-        ax2.plot([q1, q3], [yi - h / 2, yi - h / 2], color=slate, linewidth=1.0, zorder=4)
+    # Clean section eyebrows with zero collision
+    ax1.axhline(2.74, color=stone_mid, linewidth=0.6, linestyle="-", alpha=0.65, zorder=0)
+    ax1.text(0.0, 4.96, "ARCHIVED FACE EMBEDDINGS", fontsize=6.0, fontweight="bold",
+             color=stone_dark, ha="left", va="bottom")
+    ax1.text(0.0, 2.61, "SYNTHETIC CONTROLS (NO BIOMETRICS)", fontsize=6.0, fontweight="bold",
+             color=stone_dark, ha="left", va="top")
 
-    # Direct labels (zero overlap)
-    ax2.text(n_auc + 0.02, y[0] + h / 2, f"{n_auc:.3f}", va="center", fontsize=6.6, color=teal, fontweight="bold")
-    ax2.text(g_auc + 0.015, y[1] + h / 2, f"{g_auc:.3f}", va="center", fontsize=6.6, color=teal, fontweight="bold")
-    ax2.text(p_max + 0.015, y[2] + h / 2, f"{p_auc:.3f}", va="center", fontsize=6.6, color=teal, fontweight="bold")
-    ax2.text(1.018, y[3] + h / 2, "1.000", va="center", fontsize=6.6, color=teal, fontweight="bold")
+    # Place Chance (0.50) neatly right above the bottom row (zero overlap anywhere)
+    ax1.text(0.50, 0.34, "Chance (0.50)", fontsize=6.1, color=stone_dark,
+             ha="center", va="bottom", style="italic",
+             bbox=dict(facecolor="white", edgecolor="none", pad=0.8))
 
-    ax2.text(g_q75 + 0.022, y[1] - h / 2, f"{g_jac:.3f} (IQR 0–{g_q75:.3f})", va="center", fontsize=6.3, color=coral)
-    ax2.text(s_q75 + 0.022, y[2] - h / 2, f"{s_jac:.3f} (IQR 0–{s_q75:.3f})", va="center", fontsize=6.3, color=coral)
-    ax2.text(0.02, y[3] - h / 2, "Rule tautology (score > 0 ≡ label)", va="center", fontsize=6.1, color=slate, style="italic")
-    ax2.text(0.02, y[0] - h / 2, "Chance baseline (no overlap test)", va="center", fontsize=6.1, color=muted, style="italic")
+    # Row 4: Voronoi tautology (score only)
+    ax1.plot([0.0, 1.0], [y[4], y[4]], color=stone_light, linewidth=0.95, zorder=1)
+    ax1.scatter([1.0], [y[4]], s=34, color=ink, zorder=4)
+    ax1.scatter([v_cal], [y[4]], s=26, facecolor="white", edgecolor=ink,
+                linewidth=0.95, marker="D", zorder=5)
+    ax1.text(1.038, y[4], "1.000", fontsize=7.0, fontweight="bold", color=ink, va="center", ha="left")
+    ax1.text(0.46, y[4] + 0.14, "rule grades its own label (calibrated 0.979)",
+             fontsize=6.1, color=stone_dark, style="italic", va="bottom", ha="center")
 
-    # Fold range whisker on wanted-list cosine AUC
-    ax2.plot([p_min, p_max], [y[2] + h / 2, y[2] + h / 2], color="#063B42", linewidth=1.2, zorder=5)
-
-    ax2.axvline(0.5, color=muted, linestyle=":", linewidth=0.8, zorder=0)
-    ax2.set_yticks(y)
-    ax2.set_yticklabels(labels, fontsize=6.9)
-    ax2.set_xlim(0.0, 1.18)
-    ax2.set_ylim(-0.52, 3.55)
-    ax2.set_xlabel("Score / overlap (0 to 1)")
-    ax2.set_title("B. Ranking vs. selection stability", loc="left", fontweight="bold", pad=7)
-    ax2.grid(axis="x", color="#E2E8F0", linewidth=0.5, zorder=0)
-    ax2.spines["top"].set_visible(False)
-    ax2.spines["right"].set_visible(False)
-
-    # Single clean horizontal legend below both panels
-    handles = [
-        Rectangle((0, 0), 1, 1, facecolor=teal, alpha=0.92, label="ROC-AUC (ranking; whisker = fold range)"),
-        Rectangle((0, 0), 1, 1, facecolor=coral, alpha=0.92, label="Median Jaccard overlap (whisker = IQR)"),
-        Line2D([0], [0], marker="D", color="none", markerfacecolor="white",
-               markeredgecolor=slate, markeredgewidth=0.9, markersize=4.5,
-               label="Pooled calibrated AUC (0.979)"),
+    # Connected dumbbell rows: (idx, overlap_med, q25, q75, auc_med, auc_range)
+    dumbbell_rows = [
+        (3, s_jac, s_q25, s_q75, p_auc, (p_min, p_max)),
+        (2, km_c["jaccard_median"], km_c["jaccard_q25"], km_c["jaccard_q75"], km_c["auc_canonical_median"], None),
+        (1, mbk_c["jaccard_median"], mbk_c["jaccard_q25"], mbk_c["jaccard_q75"], mbk_c["auc_canonical_median"], None),
     ]
-    fig.legend(
-        handles=handles, loc="lower center", ncol=3, frameon=False,
-        fontsize=6.4, bbox_to_anchor=(0.51, 0.015), handlelength=1.2, columnspacing=1.2
+    for idx, jv, q1, q3, av, arange in dumbbell_rows:
+        # Unbroken connector rule visualizing the gap
+        ax1.plot([jv, av], [y[idx], y[idx]], color=stone_mid, linewidth=1.15, zorder=2)
+        # IQR whisker on overlap
+        ax1.plot([q1, q3], [y[idx], y[idx]], color=crimson, linewidth=1.8, alpha=0.55, zorder=3)
+        # Optional fold range on AUC
+        if arange is not None:
+            ax1.plot([arange[0], arange[1]], [y[idx], y[idx]], color=ink, linewidth=1.8, alpha=0.45, zorder=3)
+        # Endpoints
+        ax1.scatter([jv], [y[idx]], s=32, color=crimson, marker="s", zorder=5)
+        ax1.scatter([av], [y[idx]], s=34, color=ink, marker="o", zorder=5)
+        # Direct percentage label cleanly ABOVE the connector line (zero line strike-through)
+        ax1.text(0.02, y[idx] + 0.14, f"{jv * 100:.1f}%",
+                 fontsize=6.7, fontweight="bold", color=crimson, va="bottom", ha="left")
+        # Direct score label cleanly to the right of the ink dot
+        ax1.text(av + 0.038, y[idx], f"{av:.3f}",
+                 fontsize=7.0, fontweight="bold", color=ink, va="center", ha="left")
+
+    # Quiet explanatory note centered above the first gap
+    ax1.text(0.51, y[3] + 0.15, "high internal score, near-zero overlap",
+             fontsize=6.0, color=stone_dark, style="italic", ha="center", va="bottom")
+
+    # Row 0: Unrelated label coin-flip control
+    ax1.plot([n_lo, n_hi], [y[0], y[0]], color=stone_dark, linewidth=1.35, zorder=3)
+    ax1.scatter([n_auc], [y[0]], s=34, facecolor="white", edgecolor=ink, linewidth=1.1, zorder=4)
+    ax1.text(n_hi + 0.035, y[0], f"{n_auc:.3f} (coin flip)", fontsize=6.7, color=stone_dark, va="center", ha="left")
+
+    ax1.set_yticks(y)
+    ax1.set_yticklabels(labels, fontsize=7.0, linespacing=1.15)
+    ax1.set_xlim(-0.04, 1.19)
+    ax1.set_ylim(-0.58, 5.26)
+    ax1.set_xticks([0.0, 0.25, 0.50, 0.75, 1.0])
+    ax1.set_xticklabels(["0.0", "0.25", "0.50", "0.75", "1.0"], fontsize=7.2)
+    ax1.set_xlabel("Overlap share (left) vs. internal ranking score (right)", fontsize=7.4, labelpad=5, color=ink)
+    ax1.spines["top"].set_visible(False)
+    ax1.spines["right"].set_visible(False)
+    ax1.spines["left"].set_color(stone_mid)
+    ax1.tick_params(axis="y", length=0, pad=5)
+    ax1.tick_params(axis="x", length=3, width=0.6)
+
+    # Panel A editorial header + crisp top rule
+    ax1.text(0.0, 1.072, "a", transform=ax1.transAxes, fontsize=10.5, fontweight="bold",
+             color=ink, va="bottom", ha="left")
+    ax1.text(0.055, 1.075, "High internal scores mask near-zero agreement",
+             transform=ax1.transAxes, fontsize=8.4, fontweight="bold", color=ink, va="bottom", ha="left")
+    ax1.plot([0.0, 1.0], [1.050, 1.050], transform=ax1.transAxes, color=ink,
+             linewidth=1.1, clip_on=False)
+
+    # =========================================================================
+    # PANEL B: Zoom on all 80 synthetic order-swap pairs (4 clustering setups)
+    # =========================================================================
+    mbk_df = all_pairs[all_pairs["config_id"] != "kmeans_n10_i300"]
+    km_df = all_pairs[all_pairs["config_id"] == "kmeans_n10_i300"]
+
+    # Subtle warm-stone chance band (unrelated label)
+    ax2.axhspan(n_lo, n_hi, color=band_fill, zorder=0)
+    ax2.axhline(n_auc, color=stone_dark, linestyle="--", linewidth=0.8, zorder=1)
+    ax2.text(
+        0.106, n_hi + 0.015,
+        f"Unrelated label: {n_auc:.3f}\n(95% range: {n_lo:.2f}–{n_hi:.2f})",
+        fontsize=6.1, color=stone_dark, ha="right", va="bottom", linespacing=1.18
     )
 
-    plt.subplots_adjust(left=0.09, right=0.985, top=0.87, bottom=0.25)
-    OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(OUT_PATH, dpi=300, facecolor="white")
-    out_pdf = OUT_PATH.with_suffix(".pdf")
-    fig.savefig(out_pdf, facecolor="white")
-    # Also publish crisp copies to the unified Artigos folders if they exist
-    for extra_dir in [
-        Path(r"D:\Artigos\Weizenbaum2027_Artigo_LaTeX\figures"),
-        Path(r"D:\Artigos\Weizenbaum2027_Pesquisa_Cientifica\results\figures"),
-    ]:
-        if extra_dir.exists():
-            fig.savefig(extra_dir / "fig1_weizenbaum2027.png", dpi=300, facecolor="white")
-            fig.savefig(extra_dir / "fig1_weizenbaum2027.pdf", facecolor="white")
+    # Subtle pre-declared thresholds (clean hairlines, zero loud fills)
+    ax2.axhline(0.85, color=stone_mid, linestyle=":", linewidth=0.8, zorder=1)
+    ax2.axvline(0.10, color=stone_mid, linestyle=":", linewidth=0.8, zorder=1)
+    ax2.text(0.097, 0.834, "0.85 cutoff", fontsize=5.8, color=stone_dark,
+             ha="right", va="top", style="italic")
+
+    ax2.axvline(0.010, color=stone_dark, linestyle="-.", linewidth=0.65, alpha=0.6, zorder=1)
+    ax2.text(0.013, 0.72, "Expected random\noverlap (~1%)", fontsize=6.1,
+             color=stone_dark, ha="left", va="center", linespacing=1.18)
+
+    # Plot Mini-Batch (hollow charcoal) and Full K-Means (solid crimson diamonds)
+    ax2.scatter(
+        mbk_df["jaccard"], np.minimum(mbk_df["auc_canonical"], mbk_df["auc_permuted"]),
+        s=22, facecolor="white", edgecolor="#44403C", linewidth=0.75, alpha=0.82, zorder=2
+    )
+    ax2.scatter(
+        km_df["jaccard"], np.minimum(km_df["auc_canonical"], km_df["auc_permuted"]),
+        s=27, facecolor=crimson, edgecolor="white", linewidth=0.45, alpha=0.95,
+        marker="D", zorder=4
+    )
+
+    # Clean direct callout positioned cleanly ABOVE the 0.85 dotted line
+    ax2.annotate(
+        "All 80 / 80 pairs\nScore > 0.98, overlap ≤ 5.2%\n(10/20 Full K-Means = 0%)",
+        xy=(0.019, 0.985), xytext=(0.059, 0.918),
+        fontsize=6.2, color=ink, ha="center", va="center", linespacing=1.22,
+        arrowprops=dict(arrowstyle="-", color=stone_dark, linewidth=0.65, shrinkA=2, shrinkB=4),
+        bbox=dict(facecolor="white", edgecolor=stone_light, linewidth=0.6, pad=2.5)
+    )
+
+    ax2.set_xlim(-0.004, 0.112)
+    ax2.set_ylim(0.38, 1.04)
+    ax2.set_xticks([0.0, 0.025, 0.05, 0.075, 0.10])
+    ax2.set_xticklabels(["0%", "2.5%", "5%", "7.5%", "10%"], fontsize=7.2)
+    ax2.set_yticks([0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0])
+    ax2.set_yticklabels(["0.4", "0.5", "0.6", "0.7", "0.8", "0.9", "1.0"], fontsize=7.2)
+    ax2.set_xlabel("Shared flagged records (Jaccard overlap)", fontsize=7.4, labelpad=5, color=ink)
+    ax2.set_ylabel("Internal ranking score (lower of pair)", fontsize=7.4, labelpad=4, color=ink)
+    ax2.grid(axis="y", color=stone_light, linewidth=0.5, zorder=0)
+    ax2.spines["top"].set_visible(False)
+    ax2.spines["right"].set_visible(False)
+    ax2.spines["left"].set_color(stone_mid)
+    ax2.tick_params(length=3, width=0.6)
+
+    # Panel B editorial header + crisp top rule
+    ax2.text(0.0, 1.072, "b", transform=ax2.transAxes, fontsize=10.5, fontweight="bold",
+             color=ink, va="bottom", ha="left")
+    ax2.text(0.075, 1.075, "All 80 order-swap pairs (4 setups)",
+             transform=ax2.transAxes, fontsize=8.4, fontweight="bold", color=ink, va="bottom", ha="left")
+    ax2.plot([0.0, 1.0], [1.050, 1.050], transform=ax2.transAxes, color=ink,
+             linewidth=1.1, clip_on=False)
+
+    # Clean, understated horizontal footer key matching exact plotted strokes
+    handles = [
+        Line2D([0], [0], marker="s", color="none", markerfacecolor=crimson,
+               markeredgecolor="none", markersize=5.2, label="Flagged-set overlap (median, IQR)"),
+        Line2D([0], [0], marker="o", color="none", markerfacecolor=ink,
+               markeredgecolor="none", markersize=5.4, label="Internal ranking score (AUC)"),
+        Line2D([0], [0], marker="D", color="none", markerfacecolor="white",
+               markeredgecolor=ink, markeredgewidth=0.95, markersize=4.6, label="Calibrated score"),
+        Line2D([0], [0], marker="o", color="none", markerfacecolor="white",
+               markeredgecolor="#44403C", markeredgewidth=0.85, markersize=4.9, label="Mini-Batch (60 pairs)"),
+        Line2D([0], [0], marker="D", color="none", markerfacecolor=crimson,
+               markeredgecolor="none", markersize=5.0, label="Full K-Means (20 pairs)"),
+    ]
+    fig.legend(
+        handles=handles, loc="lower center", ncol=5, frameon=False,
+        fontsize=6.3, bbox_to_anchor=(0.52, 0.012), handlelength=0.9,
+        columnspacing=1.05, handletextpad=0.35
+    )
+
+    plt.subplots_adjust(left=0.20, right=0.985, top=0.84, bottom=0.215)
+    fig.savefig(OUT_DIR / "fig1_weizenbaum2027.png", dpi=300, facecolor="white")
+    fig.savefig(OUT_DIR / "fig1_weizenbaum2027.pdf", facecolor="white")
     plt.close(fig)
-    print(f"Saved {OUT_PATH} ({OUT_PATH.stat().st_size} bytes) and {out_pdf} ({out_pdf.stat().st_size} bytes)")
+    print("Saved polished editorial fig1_weizenbaum2027.{png,pdf}")
 
 
 if __name__ == "__main__":
