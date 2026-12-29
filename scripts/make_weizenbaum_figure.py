@@ -81,7 +81,7 @@ def main() -> None:
     # =========================================================================
     # PANEL A: Connected dumbbell / gap plot (Overlap vs. Score on 0–1 scale)
     # =========================================================================
-    y = np.array([0.0, 1.05, 2.05, 3.45, 4.45])
+    y = np.array([0.0, 1.0, 2.0, 3.70, 4.70])
     labels = [
         "Unrelated label\n(499 random draws)",
         "Mini-Batch K-Means\n(60 shuffled pairs)",
@@ -94,11 +94,11 @@ def main() -> None:
         ax1.axvline(xv, color=stone_light, linewidth=0.55, zorder=0)
     ax1.axvline(0.50, color=stone_mid, linestyle=":", linewidth=0.85, zorder=0)
 
-    # Clean section eyebrows with zero collision
-    ax1.axhline(2.74, color=stone_mid, linewidth=0.6, linestyle="-", alpha=0.65, zorder=0)
-    ax1.text(0.0, 4.96, "ARCHIVED FACE EMBEDDINGS", fontsize=6.0, fontweight="bold",
+    # Clean section eyebrows with generous whitespace
+    ax1.axhline(2.92, color=stone_mid, linewidth=0.6, linestyle="-", alpha=0.65, zorder=0)
+    ax1.text(0.0, 5.20, "ARCHIVED FACE EMBEDDINGS", fontsize=6.0, fontweight="bold",
              color=stone_dark, ha="left", va="bottom")
-    ax1.text(0.0, 2.61, "SYNTHETIC CONTROLS (NO BIOMETRICS)", fontsize=6.0, fontweight="bold",
+    ax1.text(0.0, 2.79, "SYNTHETIC CONTROLS (NO BIOMETRICS)", fontsize=6.0, fontweight="bold",
              color=stone_dark, ha="left", va="top")
 
     # Place Chance (0.50) neatly right above the bottom row (zero overlap anywhere)
@@ -151,7 +151,7 @@ def main() -> None:
     ax1.set_yticks(y)
     ax1.set_yticklabels(labels, fontsize=7.0, linespacing=1.15)
     ax1.set_xlim(-0.04, 1.19)
-    ax1.set_ylim(-0.58, 5.26)
+    ax1.set_ylim(-0.58, 5.52)
     ax1.set_xticks([0.0, 0.25, 0.50, 0.75, 1.0])
     ax1.set_xticklabels(["0.0", "0.25", "0.50", "0.75", "1.0"], fontsize=7.2)
     ax1.set_xlabel("Overlap share (left) vs. internal ranking score (right)", fontsize=7.4, labelpad=5, color=ink)
@@ -208,10 +208,10 @@ def main() -> None:
     # Clean direct callout positioned cleanly ABOVE the 0.85 dotted line
     ax2.annotate(
         "All 80 / 80 pairs\nScore > 0.98, overlap ≤ 5.2%\n(10/20 Full K-Means = 0%)",
-        xy=(0.019, 0.985), xytext=(0.059, 0.918),
-        fontsize=6.2, color=ink, ha="center", va="center", linespacing=1.22,
+        xy=(0.019, 0.984), xytext=(0.059, 0.903),
+        fontsize=6.1, color=ink, ha="center", va="center", linespacing=1.2,
         arrowprops=dict(arrowstyle="-", color=stone_dark, linewidth=0.65, shrinkA=2, shrinkB=4),
-        bbox=dict(facecolor="white", edgecolor=stone_light, linewidth=0.6, pad=2.5)
+        bbox=dict(facecolor="white", edgecolor=stone_light, linewidth=0.6, pad=2.3)
     )
 
     ax2.set_xlim(-0.004, 0.112)
