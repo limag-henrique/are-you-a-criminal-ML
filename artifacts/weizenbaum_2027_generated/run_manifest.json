@@ -1,0 +1,15 @@
+{
+  "command": "python -m research_audit_v2.second_phase.weizenbaum_generated OUTPUT",
+  "driver_sha256": "2122fd316116790b238c8bc20aba57a021afde3bd1a2d73e84da62d5e8ede3dd",
+  "evidence_sha256": "c3417cf4ef0e9401485b0e103c58bda1e6c663deea63cc8b08556941d149f5eb",
+  "git_revision": "c49be53e1fd71b30559cb74b51f6894052065647",
+  "numerical_threads": 1,
+  "numpy_version": "1.26.4",
+  "pandas_version": "3.0.5",
+  "privacy_scan": "passed",
+  "python_version": "3.11.9",
+  "runtime_seconds": 17.073970800000097,
+  "scipy_version": "1.17.1",
+  "sklearn_version": "1.9.0",
+  "tracked_worktree_changes": false
+}

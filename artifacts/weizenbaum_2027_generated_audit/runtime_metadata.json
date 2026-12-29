@@ -1,0 +1,16 @@
+{
+  "determinism_timing": {
+    "canonical_hash_match": true,
+    "canonical_labels_exact": true,
+    "canonical_scores_exact": true,
+    "pair0_fold0_four_fits_seconds": 0.7063,
+    "peak_working_set_mb": null,
+    "permuted_hash_match": true,
+    "permuted_labels_exact": true,
+    "permuted_scores_exact": true
+  },
+  "peak_working_set_mb": null,
+  "python_version": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "scientific_json_sha256": "e596a01fc0ac5f9802bdefaa6ef8da90d892548b34eb6fce1a98aadfdb8c35bf",
+  "total_wall_seconds": 31.836
+}

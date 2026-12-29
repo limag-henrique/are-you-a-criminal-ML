@@ -1,0 +1,27 @@
+% !TEX program = xelatex
+% Standalone Short Abstract (max. 250 words) for ConfTool / portal submission
+% Double-blind, zero mention of prior publications or ISBN.
+\documentclass[10pt,a4paper]{article}
+\usepackage{sbc-weizenbaum}
+\geometry{a4paper,top=2.8cm,left=2.8cm,right=2.8cm,bottom=2.5cm}
+
+\hypersetup{
+  pdftitle={What a Wanted List Can Tell Us: Auditing Face-Based Crime Claims (Short Abstract)},
+  pdfkeywords={democratic oversight, wanted notices, measurement validity, biometric auditing, digital sovereignty}
+}
+
+\begin{document}
+\thispagestyle{plain}
+\justifying
+
+\weiztitle{What a Wanted List Can Tell Us: Auditing Face-Based Crime Claims}
+\weizblind{Anonymized for double-blind review \textperiodcentered\ Short Abstract (max.\ 250 words)}
+
+\begin{abstract}
+When a face-based score is presented as evidence of criminality or risk, democratic oversight demands knowing what the system was tested to predict. We combine three lines of evidence: official rules governing wanted notices, an audit of an archival face-embedding pipeline alongside a controlled stability test, and a five-question review procedure. First, documentary coding of Brazil's Captura (as amended in 2025), the EU's ENFAST/Europol Most Wanted portal, and INTERPOL Red Notices shows that public wanted lists are curated, multi-status administrative selections rather than crime samples. Second, in an archival pipeline built on 9,482 usable face vectors grouped into 9,422 probable-duplicate clusters, cosine scoring recovered its own largest-cluster label at mean fold ROC-AUC 0.896 (fold range 0.882--0.904), with no independent conduct outcome. In a separate 64-cluster seed study (4,950 pairs), median selection overlap (Jaccard) was 0.004 (37.2\% zero overlap), while a distance-to-boundary variant encoded cluster membership tautologically (raw fold AUC 1.000). Third, on 6,000 generated vectors (20 order-swap pairs, \textit{MiniBatchKMeans}, \textit{n\_init}=1, \textit{max\_iter}=8), every pair reached AUC $\geq$ 0.85 with $|\Delta\text{AUC}| \leq 0.02$ and Jaccard $\leq$ 0.10 (median AUC 0.991; median Jaccard 0.009 vs.\ chance 0.010), while frozen scores hit chance against random group labels (mean AUC 0.498). Our oversight test rejects wanted notices as guilt labels and cluster scores as offense risk, advancing only bounded, independently validated claims to review.
+\end{abstract}
+
+\vspace{6pt}
+\weizkeywords{democratic oversight, wanted notices, measurement validity, biometric auditing, digital sovereignty}
+
+\end{document}

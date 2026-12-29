@@ -1,0 +1,175 @@
+{
+  "primary_oof": {
+    "cross_fold_group_overlap": 0,
+    "fold_checks": [
+      {
+        "balanced_accuracy": 0.718137,
+        "brier": 0.046313,
+        "fold": 0,
+        "max_abs_diff_vs_saved": 1.663e-09,
+        "n": 1897,
+        "n_groups": 1885,
+        "pos": 112,
+        "pr_auc": 0.447779,
+        "prevalence": 0.059041,
+        "roc_auc": 0.897914
+      },
+      {
+        "balanced_accuracy": 0.665553,
+        "brier": 0.049351,
+        "fold": 1,
+        "max_abs_diff_vs_saved": 1.584e-09,
+        "n": 1897,
+        "n_groups": 1885,
+        "pos": 122,
+        "pr_auc": 0.405864,
+        "prevalence": 0.064312,
+        "roc_auc": 0.90417
+      },
+      {
+        "balanced_accuracy": 0.66313,
+        "brier": 0.03445,
+        "fold": 2,
+        "max_abs_diff_vs_saved": 1.831e-09,
+        "n": 1896,
+        "n_groups": 1884,
+        "pos": 75,
+        "pr_auc": 0.21104,
+        "prevalence": 0.039557,
+        "roc_auc": 0.881691
+      },
+      {
+        "balanced_accuracy": 0.599908,
+        "brier": 0.038249,
+        "fold": 3,
+        "max_abs_diff_vs_saved": 3.129e-09,
+        "n": 1896,
+        "n_groups": 1884,
+        "pos": 89,
+        "pr_auc": 0.330981,
+        "prevalence": 0.046941,
+        "roc_auc": 0.900027
+      },
+      {
+        "balanced_accuracy": 0.601085,
+        "brier": 0.048131,
+        "fold": 4,
+        "max_abs_diff_vs_saved": 1.006e-09,
+        "n": 1896,
+        "n_groups": 1884,
+        "pos": 113,
+        "pr_auc": 0.345371,
+        "prevalence": 0.059599,
+        "roc_auc": 0.897046
+      }
+    ],
+    "max_abs_diff_vs_saved_fold_metrics": 3.129e-09,
+    "mean_fold_metrics": {
+      "balanced_accuracy": 0.649563,
+      "brier": 0.043299,
+      "pr_auc": 0.348207,
+      "roc_auc": 0.89617,
+      "roc_auc_max": 0.90417,
+      "roc_auc_min": 0.881691
+    },
+    "n_groups": 9422,
+    "n_positives": 511,
+    "n_records": 9482,
+    "pooled_prevalence": 0.053892,
+    "regenerated_conditional_group_bootstrap_2000": {
+      "auc_ci95": [
+        0.884185,
+        0.907555
+      ],
+      "brier_ci95": [
+        0.039772,
+        0.046775
+      ],
+      "pr_auc_ci95": [
+        0.315364,
+        0.393876
+      ],
+      "scope": "conditional on saved fitted fold states; reflects hold-out group sampling only, not refit/seed variability",
+      "seed": 20260727
+    },
+    "saved_bootstrap_ci": {
+      "method": "group bootstrap within fold; mean of fold metrics",
+      "metrics": {
+        "auc": {
+          "alpha": 0.05,
+          "lower": 0.8841851809427151,
+          "n_bootstrap": 2000,
+          "point": 0.8961697122912773,
+          "upper": 0.9075550585997988,
+          "valid_resamples": 2000
+        },
+        "brier": {
+          "alpha": 0.05,
+          "lower": 0.03977194143035299,
+          "n_bootstrap": 2000,
+          "point": 0.043298673025940385,
+          "upper": 0.04677471219549816,
+          "valid_resamples": 2000
+        },
+        "pr_auc": {
+          "alpha": 0.05,
+          "lower": 0.3153639756241388,
+          "n_bootstrap": 2000,
+          "point": 0.34820725609501474,
+          "upper": 0.39387596650048873,
+          "valid_resamples": 2000
+        }
+      }
+    },
+    "source_oof_sha256": "d8c942dd61a4c7365fda75b40c42b32a666ac27fba56ce92634a970f578e77f3"
+  },
+  "stability_pairwise": {
+    "diagonal_rows": 611,
+    "distinct_unordered_offdiag_pairs": 29717,
+    "k64_ari_median": 0.084778,
+    "k64_ari_q25": 0.078052,
+    "k64_ari_q75": 0.091832,
+    "k64_jaccard_median": 0.003873,
+    "k64_jaccard_pct_le_005": 0.765253,
+    "k64_jaccard_pct_le_010": 0.924444,
+    "k64_jaccard_pct_le_020": 0.971111,
+    "k64_jaccard_pct_zero": 0.371919,
+    "k64_jaccard_q25": 0.0,
+    "k64_jaccard_q75": 0.04696,
+    "k64_stochastic_distinct_pairs": 4950,
+    "n_runs": 611,
+    "total_matrix_rows": 60045
+  },
+  "voronoi_tautology_checks": [
+    {
+      "balanced_accuracy_at_05": 0.5,
+      "count_prob_ge_05": 0,
+      "n_positives": 433,
+      "n_records": 9482,
+      "per_fold_raw_auc_max": 1.0,
+      "per_fold_raw_auc_min": 1.0,
+      "pooled_calibrated_auc": 0.972984,
+      "pooled_calibrated_pr_auc": 0.869354,
+      "pooled_raw_auc": 1.0,
+      "prevalence": 0.045665,
+      "prob_max": 0.36047,
+      "raw_gt_0_matches_y_true_fraction": 1.0,
+      "run_name": "cv_oof_confirmatory"
+    },
+    {
+      "balanced_accuracy_at_05": 0.5,
+      "count_prob_ge_05": 0,
+      "n_positives": 491,
+      "n_records": 9482,
+      "per_fold_raw_auc_max": 1.0,
+      "per_fold_raw_auc_min": 1.0,
+      "pooled_calibrated_auc": 0.979022,
+      "pooled_calibrated_pr_auc": 0.7479,
+      "pooled_raw_auc": 1.0,
+      "prevalence": 0.051782,
+      "prob_max": 0.177296,
+      "raw_gt_0_matches_y_true_fraction": 1.0,
+      "run_name": "cv_oof_grouped_confirmatory"
+    }
+  ]
+}

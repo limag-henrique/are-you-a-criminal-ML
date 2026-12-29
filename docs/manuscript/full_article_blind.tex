@@ -1,0 +1,355 @@
+% !TEX program = xelatex
+% Canonical Unified Full Academic Article — Double-Blind LaTeX Edition
+% Integrates verified contributions and resolves contradictions across all repo
+% reports, protocols, manuscripts, and reproducible experiments.
+% Style adapted from Revisao_TEA (sbc-template.sty) to Weizenbaum 2027 specs.
+% ZERO mention of prior publications, ISBN, Zenodo DOIs, author, or affiliation.
+\documentclass[10pt,a4paper]{article}
+\usepackage{sbc-weizenbaum}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\geometry{a4paper,top=2.0cm,left=2.2cm,right=2.0cm,bottom=1.9cm,footskip=0.9cm}
+\setstretch{1.05}
+\setlength{\parskip}{3.5pt plus 1pt minus 0.5pt}
+
+\hypersetup{
+  pdftitle={What a Wanted List Can Tell Us: Auditing the Evidence Behind Face-Based Crime Claims},
+  pdfkeywords={democratic oversight, wanted notices, measurement validity, biometric auditing, clustering instability, digital sovereignty, AI governance}
+}
+
+\begin{document}
+\thispagestyle{plain}
+\justifying
+
+\weiztitle{What a Wanted List Can Tell Us: Auditing the Evidence Behind Face-Based Crime Claims}
+\weizblind{Anonymized for double-blind review \textperiodcentered\ Full Article (Track 3: Democratic Sovereignty)}
+\weizkeywords{democratic oversight, wanted notices, measurement validity, biometric auditing, clustering instability, digital sovereignty, AI governance}
+
+\begin{abstract}
+\textbf{Research Context:} Public agencies, vendors, and researchers sometimes present collections of wanted-person photographs or scores derived from face embeddings as authoritative signals about criminality or risk.
+\textbf{Problem:} High ranking scores on internal or administrative labels hide two separate decisions: which people an authority chose to publish, and how a pipeline constructed the label it grades itself on.
+\textbf{Method:} We integrate (1)~a primary-source comparison of public rules for three wanted-notice programs (Brazil's Captura, EU ENFAST/Europol Most Wanted, and INTERPOL Red Notices), (2)~a read-only audit of an archival face-embedding pipeline (9,482 usable 512-D vectors; 9,422 probable-duplicate groups), a 611-run stability suite (29,717 distinct pairs), a Voronoi distance-to-boundary variant, and a quarantined FairFace sensitivity arm, and (3)~a config-locked, byte-reproducible paired experiment on 6,000 generated 64-D vectors (zero biometric reuse) plus synthetic controls.
+\textbf{Results:} All three wanted-notice regimes publish curated, multi-status administrative lists rather than crime samples. On the archival corpus, cosine scoring recovered its own largest-cluster label at mean fold ROC-AUC 0.896 (fold range 0.882--0.904; conditional 95\% CI 0.884--0.908; PR-AUC 0.348 vs.\ prevalence 0.054), with no independent conduct outcome. Across 4,950 distinct 64-cluster seed pairs, median ARI was 0.085 and median Jaccard overlap was 0.004 (IQR 0--0.047; 37.2\% zero overlap; 92.4\% $\leq$ 0.10), while row-order and PCA-64 changes produced zero overlap. A Voronoi-margin variant recovered cluster labels tautologically (raw fold AUC 1.000; grouped pooled calibrated AUC 0.979). On generated vectors (\textit{MiniBatchKMeans}, \textit{n\_init}=1, \textit{max\_iter}=8), 20/20 order-swap pairs achieved AUC $\geq$ 0.85, $|\Delta\text{AUC}| \leq 0.02$, and Jaccard $\leq$ 0.10 (median AUC 0.991; median Jaccard 0.009 vs.\ chance 0.010), whereas frozen repeat-0 scores hit chance against 499 random group labels (mean AUC 0.498; 95\% 0.430--0.577).
+\textbf{Contribution:} Treating negative auditability as a scientific result, we specify a five-question democratic oversight test and apply it to three claim types, distinguishing unsupported criminal inferences from bounded claims eligible for separate validation and legal review.
+\end{abstract}
+
+\section{Introduction and Theoretical Foundations}
+When a score derived from faces is presented as evidence about criminality, dangerousness, or future offending, democratic oversight begins with one prior question: \textit{what was the system actually tested to predict?} Under digital sovereignty---the capacity of publics, regulators, and independent researchers outside a system's owner to inspect and contest technological authority (Pohle and Thiel 2020)---a high accuracy number confers no legitimacy unless outsiders can trace the label, verify the split, and challenge the inference.
+
+In Europe, this evidentiary question maps directly onto binding law. Article~5(1)(d) of Regulation (EU) 2024/1689 (the AI Act), applicable since February 2, 2025, prohibits AI systems that assess or predict the risk of a natural person committing a criminal offense based solely on profiling or assessing personality traits and characteristics, preserving only AI support for human assessments already grounded in objective, verifiable facts linked to criminal activity (European Union 2024). Identity verification, empirical outcome validation, and legal permissibility are distinct tasks, yet public claims frequently conflate internal ranking metrics with evidence about human conduct.
+
+Formally, let $X$ denote collected face images, $f(X)$ an opaque pretrained numerical representation, $Y = h(f(X))$ a target label defined by applying a clustering or selection rule $h$ to those same vectors, and $s = g(f(X))$ a scoring rule evaluated against $Y$. Observing high statistical separability between $s$ and $Y$ neither establishes the existence nor validates the measurement of any latent criminal-conduct construct $C$:
+\begin{equation}
+  Y = h(f(X)), \quad s = g(f(X)) \quad \Longrightarrow \quad \text{Separability}(s, Y) \not\Rightarrow \text{Validity}(s, C).
+\end{equation}
+We organize this audit across four distinct analytical planes: (1)~\textit{internal separability} (how closely $s$ recovers $Y$ under leakage-resistant held-out splits); (2)~\textit{stability} (whether small operational, stochastic, or representation changes select the same records); (3)~\textit{construct validity} (whether $Y$ reflects the claimed real-world phenomenon $C$); and (4)~\textit{external validity} (whether findings generalize beyond the archived corpus). Figure~\ref{fig:audit-chain} depicts the full chain from institutional curation to oversight decisions.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize,
+  box/.style={draw=WeizSlate,rounded corners=2pt,fill=gray!5,align=center,minimum height=11mm,text width=3.15cm,inner sep=4pt},
+  arr/.style={-{Latex[length=2mm]},thick,WeizTeal}
+]
+  \node[box] (a) at (0,0) {\textbf{1. Notice Rules}\\Curated lists, quotas,\\mixed legal statuses};
+  \node[box] (b) at (3.95,0) {\textbf{2. Internal Label}\\$Y=h(f(X))$ built from\\the same face vectors};
+  \node[box] (c) at (7.9,0) {\textbf{3. Score \& Stability}\\Cosine vs.\ Voronoi\\(AUC 0.896--1.000; $J\approx0$)};
+  \node[box] (d) at (11.85,0) {\textbf{4. Oversight Test}\\5 questions $\rightarrow$ Reject,\\request, or advance};
+  \draw[arr] (a) -- (b);
+  \draw[arr] (b) -- (c);
+  \draw[arr] (c) -- (d);
+  \draw[dashed,WeizMuted] (1.6,-1.05) -- (10.25,-1.05);
+  \node[fill=white,font=\scriptsize\itshape,text=WeizMuted] at (5.925,-1.05) {No independent criminal-conduct outcome $C$ links steps 1--3 to real-world risk};
+\end{tikzpicture}
+\caption{Four-stage audit chain connecting administrative notice curation, endogenous label construction, ranking-versus-stability evaluation, and democratic oversight decisions.}
+\label{fig:audit-chain}
+\end{figure}
+
+Table~\ref{tab:literature} situates this study relative to the closest precedents. Rather than claiming priority on any single theoretical critique, our contribution joins an explicit legal comparison of wanted-notice rules, a reconciled forensic audit of circularity and tautological scoring, a byte-reproducible same-record test on generated vectors, and an actionable five-question oversight procedure usable without machine-learning training.
+
+\begin{table}[htbp]
+\centering
+\caption{Closest prior work and the integrated empirical-governance contribution of this article.}
+\label{tab:literature}
+\fontsize{8.0}{9.8}\selectfont
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.23\linewidth}>{\raggedright\arraybackslash}p{0.34\linewidth}>{\raggedright\arraybackslash}p{0.37\linewidth}@{}}
+\toprule
+\textbf{Line of literature} & \textbf{Key references and established result} & \textbf{What this study adds} \\
+\midrule
+Facial criminality \& VLMs & Bowyer et al.\ (2020); Birhane et al.\ (2024): dataset-origin shortcuts and racialized ``criminal'' associations. & Audits unsupervised endogenous labeling and wanted-notice curation rules upstream of any crime claim. \\
+Measurement \& proxies & Jacobs and Wallach (2021); Guerdan et al.\ (2023); Schoeffer et al.\ (2025); Coston (2026); Li et al.\ (2026). & Applies proxy and label-indeterminacy tests jointly to administrative notices and cluster-defined labels. \\
+Underspecification \& clustering & D'Amour et al.\ (2022); von Luxburg (2010); Ben-Hur et al.\ (2002); Kaufman et al.\ (2012). & Measures ranking AUC alongside Jaccard overlap on identical held-out records and exposes Voronoi tautology. \\
+Biometrics \& police audits & Buolamwini and Gebru (2018); Grother et al.\ (2019); Radiya-Dixit and Neff (2023); ISO/IEC 19795. & Separates 1:1 identity-verification error metrics from criminality claims across three legal regimes. \\
+Epistemology \& sovereignty & Pohle and Thiel (2020); Raji et al.\ (2020, 2022); Sepp\"al\"a and Hirvonen (2026); EU AI Act (2024). & Translates negative auditability into a five-question test for non-specialist democratic reviewers. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Documentary Comparison of Three Wanted-Notice Programs}
+We coded current public official descriptions (retrieved December 28--29, 2026) for three purposively selected wanted-notice programs (Table~\ref{tab:programs}). Coding captured decision-maker, legal statuses named, inclusion and removal rules, public visibility, and unknowns. A second independent pass verified decision-makers, legal statuses, and inclusion criteria across all three cases with zero substantive recodes required. This analysis establishes \textit{documented criteria} only; it cannot measure application frequencies, historical practices beyond retrieved amendments, or the composition of any scraped image archive.
+
+\begin{table}[htbp]
+\centering
+\caption{Primary-source comparison of institutional rules across three public wanted-notice programs.}
+\label{tab:programs}
+\fontsize{7.9}{9.7}\selectfont
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.14\linewidth}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.26\linewidth}>{\raggedright\arraybackslash}p{0.27\linewidth}@{}}
+\toprule
+\textbf{Dimension} & \textbf{Brazil: Captura (SUSP)} & \textbf{EU: ENFAST / Most Wanted} & \textbf{INTERPOL: Red Notices} \\
+\midrule
+Source \& version & Portaria MJSP 570/2023 (signed Dec.\ 21, 2023; eff.\ Jan.\ 2, 2024), amended by Portaria 1.054/2025 (art.\ 9 rewards). & Europol program page (dated Dec.\ 3, 2026); portal legal notice (undated). Launch-era 2016 notes retained as context. & Rules on Processing of Data III/IRPD/GA/2011 (2025); Red Notice overview and public-extract introduction. \\
+Decision-maker & Ministry framework; state/DF security bodies propose up to 8 names each; federal secretary may nominate. & National FAST units select, upload, update, and remove entries; Europol hosts technical infrastructure only. & NCB or qualifying entity requests; NDTF checks compliance; Secretariat publishes; domestic law sets effect. \\
+Legal statuses named & Active warrant in public registry or specific judicial decision; no conviction requirement in art.\ 3. & People \textit{charged with} or \textit{convicted of} serious offenses (combined public pool). & Persons sought \textit{for prosecution} or \textit{to serve a sentence}; explicitly \textit{not} an international arrest warrant. \\
+Inclusion \& exclusions & Cumulative: warrant, serious/violent/heinous offense, annexed risk matrix. No status share published. & High-profile serious-offense selection; no uniform EU-wide formula, warrant rule, or exclusion list published. & Serious ordinary-law crime, penalty thresholds (art.\ 83), neutrality check; excludes political/private disputes. \\
+Publicity \& omissions & Public subset only (capped per state); non-nominated warrants remain absent. & Curated rotating subset; non-selected national warrants omitted. Photo reuse requires member-state permission. & Most notices are \textit{restricted to police}. Public extracts appear only on request for public help or safety threat. \\
+Removal \& redress & Semiannual updates; arrest or warrant revocation (art.\ 10); death noted in Dec.\ 2026 practice update. & Updated or removed by national FAST unit upon arrest, warrant change, or priority rotation. & Suspension/cancellation (art.\ 81); access, correction, or deletion via CCF request procedure. \\
+Gaps for external corpora & Despacho 80/2025 text unavailable; actual scoring weights and exception frequency undocumented. & Member-state selection thresholds and historical takedown dates unavailable. & Share public vs.\ restricted, country submission rates, and historical edits unobservable. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Across all three jurisdictions, public wanted notices are \textbf{selective, policy-driven, multi-status administrative records}. They combine pre-conviction and post-conviction statuses, exclude non-nominated or restricted cases, and depend on operational publicity goals. Treating presence on a public wanted list as a common ground-truth label of guilt or criminality commits a construct-validity error before any model is trained.
+
+\section{Archival Corpus Lineage, Preprocessing, and Integrity Audit}
+\subsection{Data Lineage and Unresolved Pipeline Transitions}
+Table~\ref{tab:lineage} reconciles preserved historical records with current verified artifacts. Critically, the link between the historical success count (9,546) and the current extraction manifest (9,584, an unexplained \textit{increase} of +38) is unresolved; retention rates must never be computed across that break. Row-level source program identifiers and publication dates are missing from the extraction manifest, making institutional source-enrichment, leave-one-source-out testing, and source-specific failure modeling \textit{non-identifiable} (verified \texttt{unresolved}, enrichment ratio 1.0, $p=1.0$).
+
+\begin{table}[htbp]
+\centering
+\caption{Verified corpus count lineage, failure breakdown, and unresolved historical transitions.}
+\label{tab:lineage}
+\fontsize{8.0}{9.8}\selectfont
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.10\linewidth}>{\raggedright\arraybackslash}p{0.24\linewidth}>{\raggedright\arraybackslash}p{0.24\linewidth}>{\raggedright\arraybackslash}p{0.35\linewidth}@{}}
+\toprule
+\textbf{Count} & \textbf{Classification} & \textbf{Artifact / SHA-256 prefix} & \textbf{Transition / note} \\
+\midrule
+11,724 & Historical preserved & \texttt{preprocess\_report.csv} (\texttt{f37b52db}) & Early log fell back to OpenCV Haar; InsightFace unavailable (\texttt{approved=2,065}; \texttt{quarantine=4,511}; \texttt{rejected=5,148}). \\
+9,764 & Historical preserved & \texttt{processing\_report.csv} (\texttt{8cc49f9f}) & Transition $11{,}724\rightarrow9{,}764$: $-1{,}960$ unexplained. \\
+9,546 & Historical preserved & \texttt{processing\_report.csv} (success) & Transition $9{,}764\rightarrow9{,}546$: $-218$ unexplained. \\
+9,584 & Current verified & \texttt{embedding\_manifest.csv} (\texttt{77805dfe}) & Transition $9{,}546\rightarrow9{,}584$: $+38$ \textbf{unresolved gap}. \\
+9,482 & Current verified & \texttt{embeddings.npy} (\texttt{d4e00b6b}) & Transition $9{,}584\rightarrow9{,}482$: $-102$ documented (\textbf{98} no-face + \textbf{4} multi-face; \textit{high}: 0/2,065, \textit{mid}: 39/3,736, \textit{low}: 63/3,783). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Preprocessing Specification and Probable-Duplicate Grouping}
+In the current extraction code, images undergo EXIF orientation normalization and RGB conversion, followed by InsightFace \texttt{buffalo\_l} (SCRFD detector + ArcFace 512-D recognition; Deng et al.\ 2019). The largest bounding-box face is selected subject to \texttt{det\_score} $\geq 0.50$, \texttt{face\_area\_ratio} $\geq 0.01$, and single-face enforcement. Alignment uses InsightFace's default 5-point similarity \texttt{norm\_crop} to $112\times112$ pixels (no custom margin argument), followed by \texttt{float32} L2 normalization. Three transparency notes apply: (1)~run metadata records \texttt{det\_size=320}, whereas the class constructor default is \texttt{640}; (2)~the recognizer weights file (\texttt{w600k\_r50.onnx}, 174,383,860 bytes, SHA-256 \texttt{4c06341c...e43}) was hashed \textit{post hoc}, and original study-time weights and thresholds are unrecovered; and (3)~the audit environment ran Python~3.14.3, outside InsightFace's supported 3.10--3.12 range, so re-extraction sensitivity was not executed.
+
+To limit near-duplicate leakage across folds, connected components were built at cosine similarity $\geq 0.999$, yielding \textbf{9,422 probable-duplicate groups} (9,363 singletons; 58 pairs = 116 records; 1 triple = 3 records; max size 3). \textit{Correction of earlier naming collisions:} the proportion of \textit{records in non-singleton groups} is \textbf{1.255\%} (119/9,482), whereas the \textit{net duplicate excess} $(N - n_{\text{groups}})/N$ is \textbf{0.633\%} (60/9,482); these groups indicate probable duplication, never confirmed identity. Crucially, the preserved boundary review table (\texttt{threshold\_review\_sample.csv}) is \textbf{header-only (0 rows)}, so this article explicitly \textbf{withholds any claim of completed manual duplicate validation} and corrects earlier drafts that stated otherwise.
+
+\section{Empirical Findings}
+\subsection{Evaluation Reconciliation and Score-Rule Tautology}
+Across the repository's history, seemingly contradictory ROC-AUC figures (0.896, 0.929, 0.973, 0.979, 0.997, 1.000) reflect \textit{incompatible scoring, aggregation, calibration, and split designs}---not conflicting measurements of the same estimator (Table~\ref{tab:cv-reconcile}). We designate the leakage-resistant grouped cross-validation with train-only fitting and single-centroid cosine scoring as the \textbf{primary archival estimate}: mean fold ROC-AUC \textbf{0.896} (SD 0.009; fold range \textbf{0.882--0.904}; per-fold: 0.898, 0.904, 0.882, 0.900, 0.897), mean PR-AUC \textbf{0.348} (vs.\ prevalence 0.054; range 0.211--0.448), mean Brier \textbf{0.043}, balanced accuracy \textbf{0.650} (train-only max-F1 thresholds, mean 0.158), precision 0.370, recall 0.333, and F1 0.338. All 25 stage$\times$fold audit events show zero test overlap and zero outside-train access. Read-only replay of the saved out-of-fold predictions (\texttt{oof\_predictions.csv}, correcting stale claims that no per-observation predictions were preserved) reproduced every fold metric within \textbf{$3.13\times10^{-9}$} and confirmed the conditional within-fold group-bootstrap 95\% CIs (2,000 draws; hold-out sampling conditional on fitted states only): AUC [0.884, 0.908], PR-AUC [0.315, 0.394], Brier [0.040, 0.047].
+
+\begin{table}[htbp]
+\centering
+\caption{Reconciliation of archival evaluation pipelines, score-rule tautology, and group-ID threshold sensitivity ($N=9{,}482$, $k=64$, 5 folds).}
+\label{tab:cv-reconcile}
+\fontsize{7.8}{9.6}\selectfont
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.11}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.19\linewidth}>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.12\linewidth}>{\raggedright\arraybackslash}p{0.18\linewidth}@{}}
+\toprule
+\textbf{Pipeline / run state} & \textbf{Score rule \& aggregation} & \textbf{ROC-AUC (PR-AUC)} & \textbf{Bal.\ Acc.} & \textbf{Interpretation} \\
+\midrule
+Primary grouped OOF (cosine, \texttt{logistic\_train\_only}; 9,422 groups) & Single-centroid cosine; fold mean & \textbf{0.896} (0.348); range 0.882--0.904 & 0.650 (train F1) & Primary internal synthetic-label recovery. \\
+Earlier phase-2 uncalibrated run (SHA \texttt{3f59da1f}) & Single-centroid cosine; fold mean & 0.929 (0.479); range 0.883--0.981 & 0.725 (Brier 0.185) & Historical state; different seed/config/clusters. \\
+All-record circular diagnostic (no CV split) & Same-sample centroid cosine & 0.997 (0.942) & 0.939 & In-sample leakage upper diagnostic only. \\
+Technical/provenance predictability baseline & Grouped metadata features & 0.664--0.700 (0.077--0.093) & 0.500 (P=R=F1=0) & Weak baseline; no useful positive recall. \\
+Voronoi margin, ungrouped (9,482 singletons) & $\min_{j\neq t} d_j - d_t$; pooled Platt & Raw \textbf{1.000}; cal.\ 0.973 (0.869) & 0.500 (max $p=0.360$) & Tautology: $\text{score}>0\equiv y$ on 100\% of rows. \\
+Voronoi margin, grouped (9,422 groups, thr.\ 0.999) & $\min_{j\neq t} d_j - d_t$; pooled Platt & Raw \textbf{1.000}; cal.\ 0.979 (0.748) & 0.500 (max $p=0.177$) & Tautology: scaling drops pooled AUC to 0.979. \\
+Group-ID thr.\ 0.995 (9,416 groups, excess 0.696\%) & Voronoi margin; pooled Platt & Cal.\ 0.984 (0.738) & 0.500 & $J=0.062$, ARI $=0.007$ vs.\ thr.\ 0.9995. \\
+Group-ID thr.\ 0.997 (9,419 groups, excess 0.664\%) & Voronoi margin; pooled Platt & Cal.\ 0.979 (0.766) & 0.500 & $J=0.017$, ARI $=0.006$ vs.\ thr.\ 0.9995. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The Voronoi-margin diagnosis illustrates a concrete mechanism behind ``accuracy inflation.'' Because cluster assignment chooses the nearest centroid, $s_{\text{margin}} = \min_{j\neq t} d_j - d_t$ satisfies $s_{\text{margin}} > 0 \iff y=1$ by definition, yielding \textbf{1.000 raw AUC in every fold}. Pooled calibrated AUC drops to 0.979 (grouped) or 0.973 (ungrouped) purely because separate per-fold logistic calibrators rescale probabilities differently, keeping every probability below 0.5 (producing zero predicted positives and balanced accuracy 0.500 at threshold 0.5).
+
+\subsection{Sensitivity Across Seeds, Row Order, Batch Size, and Representation}
+\textit{Correction of earlier matrix-count reporting:} the exported pairwise stability CSV contains \textbf{60,045 total rows}, comprising 611 diagonal self-comparisons plus 59,434 mirrored off-diagonal entries---meaning \textbf{29,717 distinct unordered pairs} across 611 runs (not 60,045 distinct comparisons). Figure~\ref{fig:stability} and Table~\ref{tab:stability} summarize all perturbations (\textit{MiniBatchKMeans}, \texttt{max\_iter=100}, \texttt{n\_init=3}). At $k=64$ (4,950 distinct seed pairs), \textbf{37.2\%} of pairs shared \textit{zero} selected records, \textbf{76.5\%} stayed $\leq 0.05$, and \textbf{92.4\%} stayed $\leq 0.10$ (median Jaccard 0.004, IQR 0--0.047). Every row-order pair (\texttt{original}, \texttt{reversed}, \texttt{seeded\_shuffle}, \texttt{hashed\_index}) yielded \textbf{Jaccard = 0.000}. Varying batch size (256--4,096) shifted target size from 262 (2.76\%) to 1,186 (12.51\%). Comparing L2-normalized 512-D vectors against PCA-64 (note: fitted globally on all 9,482 records solely as representation sensitivity, explaining 37.73\% variance; PC1 = 1.49\%) yielded ARI 0.090 and \textbf{Jaccard = 0.000}. Earlier phase-1 internal indices (20 seeds) similarly showed silhouette turning negative as $k$ grew ($+0.001$ at $k=32$ to $-0.032$ at $k=128$).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/fig2_stability_curves.pdf}
+  \caption{Archival stability suite across cluster counts and operational perturbations (611 runs; 29,717 distinct unordered pairs). (A)~Seed stability across $k=32$--$128$ (4,950 distinct pairs per $k$). (B)~Comparison of perturbations at $k=64$. *PCA-64 was fitted on all 9,482 records as a representation sensitivity check only (outside CV). Source: author(s).}
+  \label{fig:stability}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Complete verified stability summary (\texttt{stability\_summary.csv}; unique off-diagonal pairs).}
+\label{tab:stability}
+\fontsize{7.9}{9.7}\selectfont
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.09}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.23\linewidth}rrrrrr@{}}
+\toprule
+\textbf{Perturbation ($k$)} & \textbf{Pairs} & \textbf{ARI med.\ (Q1--Q3)} & \textbf{Jaccard med.\ (Q1--Q3)} & \textbf{Jac.\ P95} & \textbf{Prev.\ med.} & \textbf{Size med.} \\
+\midrule
+Stochastic ($k=32$) & 4,950 & 0.113 (0.104--0.123) & 0.001 (0.000--0.020) & 0.437 & 0.052 & 492.5 \\
+Stochastic ($k=48$) & 4,950 & 0.091 (0.084--0.099) & 0.001 (0.000--0.051) & 0.166 & 0.044 & 412.5 \\
+Stochastic ($k=64$) & 4,950 & 0.085 (0.078--0.092) & 0.004 (0.000--0.047) & 0.126 & 0.042 & 393.5 \\
+Stochastic ($k=80$) & 4,950 & 0.077 (0.072--0.083) & 0.038 (0.004--0.066) & 0.110 & 0.042 & 400.0 \\
+Stochastic ($k=96$) & 4,950 & 0.073 (0.069--0.079) & 0.042 (0.013--0.073) & 0.123 & 0.043 & 410.0 \\
+Stochastic ($k=128$) & 4,950 & 0.070 (0.065--0.075) & 0.051 (0.027--0.079) & 0.123 & 0.047 & 448.0 \\
+Batch size 256--4,096 ($k=64$) & 10 & 0.085 (0.081--0.097) & 0.003 (0.000--0.009) & 0.319 & 0.040 & 384.0 \\
+Row order ($k=64$) & 6 & 0.100 (0.090--0.101) & \textbf{0.000} (0.000--0.000) & 0.000 & 0.041 & 387.0 \\
+L2 vs.\ PCA-64 ($k=64$) & 1 & 0.090 & \textbf{0.000} & 0.000 & 0.035 & 335.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Controlled Paired Experiment and Synthetic Controls}
+Because the archival primary evaluation and seed-stability suite were executed separately, they cannot directly quantify how often high held-out ranking and low selection overlap occur together on the \textit{same held-out records}. Rather than fitting new models on biometric wanted-list vectors without a documented reuse basis, we executed a config-locked, single-threaded, byte-reproducible experiment on generated numeric vectors (identical scientific JSON SHA-256 across two separate processes: \texttt{e596a01fc0ac...fdb8c35bf}; zero human data). We generated 3,000 independent 64-D standard normal group centers (seed \texttt{192701}), added two noisy copies per group ($\sigma=0.01$; 6,000 vectors), split once via five-fold \texttt{GroupKFold}, and applied the locked configuration (\textit{MiniBatchKMeans}, $k=64$, \texttt{batch\_size=1024}, \texttt{max\_iter=8}, \texttt{n\_init=1}, \texttt{reassignment\_ratio=0.01}). Across 20 repeats, each pair held seed, training membership, and held-out rows fixed while shuffling training-row order.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/fig1_weizenbaum2027.pdf}
+  \caption{Same-record paired sensitivity and archival comparison. (A)~All 20 order-swap pairs on generated 64-D vectors fall inside the high-AUC / low-overlap zone while frozen repeat-0 scores against unrelated group labels collapse to chance. (B)~Comparison across archival cosine, separate seed-stability, Voronoi-margin tautology, and generated runs (*cosine and seed-stability runs are separate). Source: author(s).}
+  \label{fig:paired}
+\end{figure}
+
+Every pair (\textbf{20/20}, and 20/20 across all 27 cells of the cutoff sensitivity grid: AUC floors 0.80--0.90, $|\Delta\text{AUC}|$ ceilings 0.01--0.03, Jaccard ceilings 0.05--0.20) paired high ranking with near-chance overlap (Figure~\ref{fig:paired}; Table~\ref{tab:controls}). Median Jaccard (0.009) closely matched the exact hypergeometric random-set expectation (0.010), with seven pairs sharing zero records; two tail pairs exceeded chance slightly (repeat 15: $J=0.041$, $p=0.0003$; repeat 19: $J=0.026$, $p=0.026$) while remaining far below 0.10. These results demonstrate \textit{mechanism} under the tested single-init mini-batch configuration---they do not estimate how often the event occurs on human wanted-list records.
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of generated-vector paired experiment, permutation nulls, Proposition~1 witness, and analytic checks.}
+\label{tab:controls}
+\fontsize{7.9}{9.7}\selectfont
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.31\linewidth}>{\raggedright\arraybackslash}p{0.21\linewidth}>{\raggedright\arraybackslash}p{0.19\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}@{}}
+\toprule
+\textbf{Control / experiment} & \textbf{Internal ranking (AUC)} & \textbf{Null / external AUC} & \textbf{Overlap / key check} \\
+\midrule
+Paired order swap (6,000 64-D, 20 repeats) & Med.\ 0.991 (0.983--0.994); max $|\Delta|=0.006$ & Repeat-0 frozen vs.\ 499 random labels: 0.498 (0.430--0.577) & Jaccard med.\ 0.009 (IQR 0--0.014; max 0.041); chance 0.010; \textbf{20/20 pass}. \\
+Analytic cluster-swap witness (10,000 rows) & Rule 0: 1.000; Rule 1: 1.000 & N/A (exact swap) & 0 / 10,000 shared ($J=0.000$). \\
+Synthetic geometry control (3/3 pass) & Same-geometry score: 1.000 & N/A & $k=3$ vs.\ $k=4$: $J=0.000$. \\
+100-permutation null (archival vectors) & N/A & 0.500 $\pm$ 0.014 (PR 0.054) & Exact chance baseline. \\
+Proposition~1 witness (30 runs; $d=512$, $n=500$, $k=2$) & 1.000 (10/10 runs) & 0.502 $\pm$ 0.021 [0.469--0.540] & Rerun $J$: 0.449 (0.366--0.619). \\
+Proposition~1 witness ($k=4$) & 1.000 (10/10 runs) & 0.495 $\pm$ 0.019 [0.466--0.527] & Rerun $J$: 0.289 (0.175--0.377). \\
+Proposition~1 witness ($k=8$) & 1.000 (10/10 runs) & 0.511 $\pm$ 0.018 [0.478--0.533] & Rerun $J$: 0.154 (0.081--0.288). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent\textit{(Quality-control note: an older negative-control CSV contained a mislabeled column storing the exact duplicate count 20.0 under the header \texttt{observed\_ari}; it is excluded from ARI comparisons here.)}
+
+\subsection{Quarantined External Sensitivity Arm (FairFace A--D)}
+To inspect sensitivity to dataset composition \textit{without} inferring race, ethnicity, or skin tone on the wanted-list corpus, an isolated sensitivity run used FairFace annotated crops (K\"arkk\"ainen and Joo 2021; \texttt{margin025}, 36,456 samples per scenario, 10 seeds, ArcFace embeddings, zero cross-domain transfer). Across scenarios A--D at $k=64$ (Table~\ref{tab:fairface}), shifting the share of the perturbed group (Middle Eastern) moved its share inside the selected largest cluster associatively (14.4\% to 31.8\%), yet \textit{within-scenario seed instability} (median Jaccard 0.000--0.015) completely swamped cross-scenario agreement (Jaccard 0.001). Because image sampling, composition, and seeds varied without nested pairing, \textbf{no causal demographic effect can be inferred} from this arm.
+
+\begin{table}[htbp]
+\centering
+\caption{Quarantined FairFace composition-sensitivity arm at $k=64$ (associative only; non-causal; no transfer to wanted-list corpus).}
+\label{tab:fairface}
+\fontsize{8.0}{9.8}\selectfont
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+\textbf{Scenario (Middle Eastern \%)} & \textbf{Med.\ size (prev.)} & \textbf{CV AUC} & \textbf{CV PR-AUC} & \textbf{ARI vs.\ A} & \textbf{Jac.\ vs.\ A} & \textbf{Seed Jac.} & \textbf{ME in target} \\
+\midrule
+A: Baseline (10.67\%) & 893.5 (0.025) & 0.908 & 0.448 & --- & --- & 0.000 & 14.4\% \\
+B: Uniform (14.29\%) & 936.5 (0.026) & 0.903 & 0.440 & 0.182 & 0.001 & 0.015 & 24.7\% \\
+C: Halved (7.14\%) & 978.5 (0.027) & 0.893 & 0.400 & 0.199 & 0.001 & 0.001 & 12.6\% \\
+D: Doubled (28.57\%) & 908.0 (0.025) & 0.910 & 0.466 & 0.189 & 0.001 & 0.000 & 31.8\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Operational Biometrics Boundary and Negative Auditability}
+Facial-recognition benchmarks measure a fundamentally different question from crime prediction. Validated operational evaluation (e.g., BFW: 20,000 images, 923,898 pairs, 5 official folds; Robinson et al.\ 2020; NISTIR 8280: Grother et al.\ 2019) requires confirmed identities, person-level splits, frozen pre-test thresholds, subgroup suppression below minimum cell sizes ($n \geq 30$), bootstrap intervals, and separate reporting of false-match (FMR) and false-non-match (FNMR) rates per ISO/IEC~19795-1:2021 and ISO/IEC~19795-10:2024. Similarly, empirical gallery percentiles (such as leave-one-out similarity ranks in an interactive demonstrator) measure visual proximity to a reference set---never identity probability or criminal status.
+
+A core methodological stance of this work is \textbf{negative auditability as a scientific contribution}: documenting exactly what \textit{cannot} be inferred from available records protects public decision-making against false authority. Four independent limits block four distinct claim classes: (1)~missing row-level source fields block institutional enrichment claims; (2)~unrecovered historical clustering states block historical ARI/NMI replication; (3)~missing confirmed identities and self-described demographics block operational biometric-equity claims; and (4)~missing independent conduct outcomes block criminality or risk claims. Automated fail-closed privacy scanning reinforced release discipline: eight phase-1 SVG plots flagged by the scanner remain quarantined from release, whereas all final second-phase and generated outputs returned \textbf{zero findings (\texttt{passed})}, alongside 93 passing synthetic unit tests in the audit suite.
+
+\section{Five-Question Democratic Oversight Protocol}
+Table~\ref{tab:oversight} translates our findings into a plain-language decision checklist for courts, procurement teams, regulators, journalists, and civil society. Applied to three distinct claim types, the procedure separates claims that must be rejected immediately from narrow, bounded claims eligible for task-specific validation and legal review.
+
+\begin{table}[htbp]
+\centering
+\caption{Five-question oversight protocol applied to three distinct claim types.}
+\label{tab:oversight}
+\fontsize{7.9}{9.7}\selectfont
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.23\linewidth}>{\raggedright\arraybackslash}p{0.15\linewidth}>{\raggedright\arraybackslash}p{0.56\linewidth}@{}}
+\toprule
+\textbf{Claim under review} & \textbf{Disposition} & \textbf{Questions triggered and evidence required} \\
+\midrule
+1.\ Wanted notice presented as proof of guilt or dangerousness & \textbf{Reject inference} & Fails Q1--Q3: notices reflect discretionary selection across mixed statuses (charged, convicted, non-public exclusions). Request dated issuing court record matching the exact legal claim. \\
+2.\ Face-cluster score presented as future offense-risk prediction & \textbf{Reject inference} & Fails Q2--Q5: label derives from the same face vectors; Voronoi margin is tautological; order swaps yield AUC 0.991 with Jaccard 0.009; no conduct outcome exists. Flag EU AI Act Art.\ 5(1)(d). \\
+3.\ Narrow 1:1 identity-match check with verified enrollment reference & \textbf{Advance to review} & Bounded purpose (Q1) and enrollment consent (Q2) allow separate task validation: require confirmed identity pairs, subgroup FMR/FNMR, frozen threshold, human override, logs, and redress (Q3--Q5). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent\textbf{The five questions:} (Q1)~What exact outcome, population, use, and timeframe are claimed? (Q2)~Who defined, selected, and omitted records in the label? (Q3)~What independently measured outcome validates the claim (rather than the input rule or administrative listing)? (Q4)~Do duplicate-safe, paired tests show stable selections alongside strong rankings? (Q5)~Can an independent reviewer inspect the decision record and affected individuals contest it?
+
+\section{Limitations, Reproducibility Contract, and Ethics}
+Table~\ref{tab:repro} summarizes the reproducibility contract (S1.1--S1.6) linking each remaining gap to its inferential consequence. Additional caveats include: (a)~the final archival run executed with a dirty worktree flag (\texttt{worktree\_dirty=true}); (b)~broader confirmatory extensions (paired replicated FairFace, multi-rule target ablation, clustering-backend comparison, independent second encoder, and leakage-free multiverse) remain unexecuted beyond smoke tests and are intentionally excluded from scientific claims; (c)~documentary coding relies on current public rules (December 2026) and cannot measure discretionary enforcement; and (d)~no self-audit replaces an independent third-party audit.
+
+\begin{table}[htbp]
+\centering
+\caption{Reproducibility contract mapping unrecovered artifacts to blocked inferences.}
+\label{tab:repro}
+\fontsize{7.9}{9.7}\selectfont
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.09}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.07\linewidth}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.32\linewidth}@{}}
+\toprule
+\textbf{ID} & \textbf{Item / current status} & \textbf{Inferential consequence} & \textbf{Action to close gap} \\
+\midrule
+S1.1 & Row-level source \& date fields (absent) & Source enrichment non-identifiable. & Supply dated, licensed source table. \\
+S1.2 & Transition $9{,}546\rightarrow9{,}584$ (unresolved) & No retention rate across break. & Preserve raw selection/manifest log. \\
+S1.3 & Manual review near $0.999$ (empty CSV) & Grouping stays probable only. & Audit sampled boundary pairs manually. \\
+S1.4 & Historical clustering state / seed (absent) & Old ARI/NMI not reproducible. & Archive fitted labels, seeds, and code. \\
+S1.5 & Original ONNX / Python 3.10--3.12 env. & Post-hoc hash only; no re-extract. & Pin weights, Python, BLAS, and GPU/CPU. \\
+S1.6 & Legal/ethics basis for raw reuse (unlogged) & No fresh biometric fits run here. & Document basis before new real-data tests. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Ethics and data protection.} Public availability or an archive's permissive tag does not override upstream agency terms, copyright, or biometric data-protection duties under the GDPR and Brazil's LGPD. No wanted-person photographs, names, profile links, or individual embeddings are redistributed or displayed. All companion artifacts contain only code, hashes, generated numeric controls, documentary citations, and privacy-scanned aggregate statistics.
+
+\section{References}
+{\fontsize{8.3}{10.2}\selectfont
+\begin{chicagoRefs}
+\item Ben-Hur, Asa, Andre Elisseeff, and Isabelle Guyon. 2002. ``A Stability Based Method for Discovering Structure in Clustered Data.'' \textit{Pacific Symposium on Biocomputing} 7: 6--17. \url{https://doi.org/10.1142/9789812799623_0002}.
+\item Birhane, Abeba, Sepehr Dehdashtian, Vinay Uday Prabhu, and Vishnu Naresh Boddeti. 2024. ``The Dark Side of Dataset Scaling: Evaluating Racial Classification in Multimodal Models.'' In \textit{Proceedings of the 2024 ACM Conference on Fairness, Accountability, and Transparency (FAccT '24)}. \url{https://doi.org/10.1145/3630106.3658968}.
+\item Bowyer, Kevin W., Michael C.\ King, Walter J.\ Scheirer, and Kushal Vangara. 2020. ``The `Criminality from Face' Illusion.'' \textit{IEEE Transactions on Technology and Society} 1 (4): 175--83. \url{https://doi.org/10.1109/TTS.2020.3032321}.
+\item Brazil. 2023. ``Portaria MJSP No.\ 570, de 21 de dezembro de 2023'' (as amended by Portaria MJSP No.\ 1.054, de 19 de novembro de 2025). Minist\'erio da Justi\c{c}a e Seguran\c{c}a P\'ublica. \url{https://bibliotecadigital.mj.gov.br/handle/1/12052}.
+\item Buolamwini, Joy, and Timnit Gebru. 2018. ``Gender Shades: Intersectional Accuracy Disparities in Commercial Gender Classification.'' \textit{Proceedings of Machine Learning Research} 81: 1--15.
+\item Coston, Amanda. 2026. ``Falsifying Discriminant Validity of Predictive Algorithms.'' In \textit{Proceedings of the 2026 ACM Conference on Fairness, Accountability, and Transparency (FAccT '26)}, 3105--28. \url{https://doi.org/10.1145/3805689.3812310}.
+\item D'Amour, Alexander, Katherine Heller, Dan Moldovan, et al. 2022. ``Underspecification Presents Challenges for Credibility in Modern Machine Learning.'' \textit{Journal of Machine Learning Research} 23 (226): 1--61.
+\item Deng, Jiankang, Jia Guo, Niannan Xue, and Stefanos Zafeiriou. 2019. ``ArcFace: Additive Angular Margin Loss for Deep Face Recognition.'' In \textit{Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)}, 4690--99. \url{https://doi.org/10.1109/CVPR.2019.00482}.
+\item European Union. 2024. Regulation (EU) 2024/1689 of the European Parliament and of the Council (Artificial Intelligence Act), Art.\ 5(1)(d). \url{https://eur-lex.europa.eu/eli/reg/2024/1689/oj}.
+\item Europol. 2026. ``EU Most Wanted.'' Updated December 3, 2026. \url{https://www.europol.europa.eu/how-we-work/eu-most-wanted}.
+\item Grother, Patrick, Mei Ngan, and Kayee Hanaoka. 2019. \textit{Face Recognition Vendor Test (FRVT) Part 3: Demographic Effects}. NISTIR 8280. \url{https://doi.org/10.6028/NIST.IR.8280}.
+\item Guerdan, Luke, Amanda Coston, Zhiwei Steven Wu, and Kenneth Holstein. 2023. ``Ground(less) Truth: A Causal Framework for Proxy Labels in Human-Algorithm Decision-Making.'' In \textit{Proceedings of the 2023 ACM Conference on Fairness, Accountability, and Transparency (FAccT '23)}. \url{https://doi.org/10.1145/3593013.3594036}.
+\item INTERPOL. 2025. \textit{Rules on the Processing of Data}, III/IRPD/GA/2011 (2025). Linked at \url{https://www.interpol.int/How-we-work/Notices/Red-Notices}.
+\item INTERPOL. n.d. ``Red Notices'' and ``View Red Notices.'' Accessed December 28, 2026. \url{https://www.interpol.int/How-we-work/Notices/Red-Notices}.
+\item ISO/IEC. 2021. \textit{ISO/IEC 19795-1:2021---Biometric Performance Testing and Reporting---Part 1: Principles and Framework}.
+\item ISO/IEC. 2024. \textit{ISO/IEC 19795-10:2024---Quantifying Biometric System Performance Variation Across Demographic Groups}.
+\item Jacobs, Abigail Z., and Hanna Wallach. 2021. ``Measurement and Fairness.'' In \textit{Proceedings of the 2021 ACM Conference on Fairness, Accountability, and Transparency (FAccT '21)}, 375--85. \url{https://doi.org/10.1145/3442188.3445901}.
+\item K\"arkk\"ainen, Kimmo, and Jungseock Joo. 2021. ``FairFace: Face Attribute Dataset for Balanced Race, Gender, and Age for Bias Measurement and Mitigation.'' In \textit{IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)}, 1547--57. \url{https://doi.org/10.1109/WACV48630.2021.00159}.
+\item Kaufman, Shachar, Saharon Rosset, Claudia Perlich, and Ori Stitelman. 2012. ``Leakage in Data Mining: Formulation, Detection, and Avoidance.'' \textit{ACM Transactions on Knowledge Discovery from Data} 6 (4): art.\ 15. \url{https://doi.org/10.1145/2382577.2382579}.
+\item Li, Baishi, Ta Yu, Kelvin J.\ L.\ Koa, and Ke-Wei Huang. 2026. ``The Proxy Presumption: From Semantic Embeddings to Valid Social Measures.'' In \textit{Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (ACL 2026)}, 22892--910. \url{https://doi.org/10.18653/v1/2026.acl-long.1048}.
+\item Pohle, Julia, and Thorsten Thiel. 2020. ``Digital Sovereignty.'' \textit{Internet Policy Review} 9 (4): 1--19. \url{https://doi.org/10.14763/2020.4.1532}.
+\item Radiya-Dixit, Evani, and Gina Neff. 2023. ``A Sociotechnical Audit: Assessing Police Use of Facial Recognition.'' In \textit{Proceedings of the 2023 ACM Conference on Fairness, Accountability, and Transparency (FAccT '23)}, 1334--46. \url{https://doi.org/10.1145/3593013.3594084}.
+\item Raji, Inioluwa Deborah, Andrew Smart, Rebecca N.\ White, et al. 2020. ``Closing the AI Accountability Gap: Defining an End-to-End Framework for Internal Algorithmic Auditing.'' In \textit{FAT* '20}, 33--44. \url{https://doi.org/10.1145/3351095.3372873}.
+\item Raji, Inioluwa Deborah, I.\ Elizabeth Kumar, Aaron Horowitz, and Andrew Selbst. 2022. ``The Fallacy of AI Functionality.'' In \textit{FAccT '22}, 959--72. \url{https://doi.org/10.1145/3531146.3533158}.
+\item Robinson, Joseph P., Gennady Livitz, Yann Henon, Can Qin, Yun Fu, and Samson Timoner. 2020. ``Face Recognition: Too Bias, or Not Too Bias?'' In \textit{IEEE/CVF CVPR Workshops}, 1--10.
+\item Schoeffer, Jakob, Maria De-Arteaga, and Jonathan Elmer. 2025. ``Perils of Label Indeterminacy: A Case Study on Prediction of Neurological Recovery After Cardiac Arrest.'' In \textit{Proceedings of the 2025 ACM Conference on Fairness, Accountability, and Transparency (FAccT '25)}. \url{https://doi.org/10.1145/3715275.3732070}.
+\item Sepp\"al\"a, P\"aivi, and Ilmari Hirvonen. 2026. ``Facial Analysis AI as Social Pseudotechnology.'' \textit{European Journal for Philosophy of Science} 16 (2). \url{https://doi.org/10.1007/s13194-026-00732-1}.
+\item von Luxburg, Ulrike. 2010. ``Clustering Stability: An Overview.'' \textit{Foundations and Trends in Machine Learning} 2 (3): 235--74. \url{https://doi.org/10.1561/2200000008}.
+\end{chicagoRefs}
+}
+
+\end{document}

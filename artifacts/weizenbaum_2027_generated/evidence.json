@@ -1,0 +1,2082 @@
+{
+  "archive_replay": {
+    "archive_fingerprints": {
+      "cross_fitted_metrics.csv": "ef1ac29cb5daade1bc8de965d93a08344cd00974ee1b883a3aaa21b07a8d7ffd",
+      "fit_audit_events.csv": "b19d43a38f74bfdf814d0de889fba2c61ae5c5c0658e47373cdbfbae5631ed07",
+      "oof_predictions.csv": "d8c942dd61a4c7365fda75b40c42b32a666ac27fba56ce92634a970f578e77f3",
+      "stability_pairwise.csv": "e1487c240ecc366bda7d0f3cb58aa77ad5d17f649aaac0b75fc4c2852fa34893"
+    },
+    "grouped_test": {
+      "auc_fold_range": [
+        0.8816913783635365,
+        0.9041699376587392
+      ],
+      "auc_mean": 0.8961697122912773,
+      "average_precision_mean": 0.3482072560950147,
+      "groups": 9422,
+      "prevalence_mean": 0.053889941702310276,
+      "records": 9482,
+      "test_folds": 5,
+      "train_only_fit_events": 25
+    },
+    "separate_seed_stability": {
+      "ari": {
+        "max": 0.1386530224062799,
+        "median": 0.08477759133167785,
+        "min": 0.0599465530251002,
+        "q1": 0.07805203450071349,
+        "q3": 0.0918318370713641
+      },
+      "jaccard": {
+        "max": 0.737037037037037,
+        "median": 0.0038734683670917,
+        "min": 0.0,
+        "q1": 0.0,
+        "q3": 0.046959573155341126
+      },
+      "pairs_at_64_clusters": 4950
+    }
+  },
+  "assignment_sha256": "20a21bb11fb18b4ac70c31a9bd7cd1a14b802ac825c6ae121ff7ac1dd3d75de5",
+  "config_sha256": "3f59da1f86e36ecd96f3887ab4c9f79c76786d65898baa710bab8f292410d44a",
+  "distributions": {
+    "absolute_auc_difference": {
+      "max": 0.00640886621502279,
+      "median": 0.002639409166539597,
+      "min": 0.00010067907924526942,
+      "q1": 0.0012658735293976653,
+      "q3": 0.0038318338332326285
+    },
+    "canonical_auc": {
+      "max": 0.9943681706343772,
+      "median": 0.9906211759284915,
+      "min": 0.9859056785803556,
+      "q1": 0.9896420708161995,
+      "q3": 0.9917310297283334
+    },
+    "expected_random_set_jaccard": {
+      "max": 0.012357219398084256,
+      "median": 0.009867509445852435,
+      "min": 0.008437540598267106,
+      "q1": 0.009485189241451338,
+      "q3": 0.010596672612968878
+    },
+    "jaccard": {
+      "max": 0.041237113402061855,
+      "median": 0.008950740889066881,
+      "min": 0.0,
+      "q1": 0.0,
+      "q3": 0.014233460559796436
+    },
+    "permuted_auc": {
+      "max": 0.9942272073462446,
+      "median": 0.9905418091376217,
+      "min": 0.9832658530171743,
+      "q1": 0.9882165018185932,
+      "q3": 0.9920429312521841
+    }
+  },
+  "eligible_repeats": 20,
+  "generated_fixture_sha256": "c0489c1ef971fcac61d587e13bd5ad4fc54cd1fb674934ddab01dfccfd4f930c",
+  "generated_groups": 3000,
+  "generated_vectors": 6000,
+  "group_randomization_and_known_answer": {
+    "analytic_swap": {
+      "auc_each": 1.0,
+      "jaccard": 0.0,
+      "records": 10000,
+      "selected_each": 500
+    },
+    "fold_prevalence": [
+      {
+        "constructed": 0.02,
+        "randomized": 0.02
+      },
+      {
+        "constructed": 0.0275,
+        "randomized": 0.02666666666666667
+      },
+      {
+        "constructed": 0.023333333333333334,
+        "randomized": 0.023333333333333334
+      },
+      {
+        "constructed": 0.015,
+        "randomized": 0.015
+      },
+      {
+        "constructed": 0.021666666666666667,
+        "randomized": 0.021666666666666667
+      }
+    ],
+    "group_randomizations": 499,
+    "independent_label_auc": {
+      "max": 0.6016879397576567,
+      "mean": 0.4996939619791461,
+      "median": 0.49920751300462296,
+      "min": 0.4061233655136015,
+      "q1": 0.4769930215914647,
+      "q3": 0.5233201555956748
+    },
+    "independent_label_auc_central_95_percent": [
+      0.42820692143737493,
+      0.5773987922063833
+    ],
+    "known_answer_direct_rule_auc": 1.0
+  },
+  "identical_fit_determinism_checked": true,
+  "pair_results": [
+    {
+      "absolute_auc_difference": 0.0028374609933754513,
+      "canonical": {
+        "pr_auc": 0.697881968160751,
+        "prevalence": 0.0215,
+        "roc_auc": 0.9898485733479218
+      },
+      "expected_random_set_jaccard": 0.009884891491780257,
+      "fit_audit": [
+        {
+          "canonical": {
+            "fitted_state_sha256": "da43c12b15b4fdc25b74e9ffdd59e059d015cfd29c1a4f1ce1cc84fc80ea50df",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192800,
+          "fold": 0,
+          "permutation_seed": 193000,
+          "permuted": {
+            "fitted_state_sha256": "9eab73da73f0e3adf2e1a4560471e2f5410ba224f5f2ffb45c0a3582ec6ef323",
+            "train_only_audit_events": 4
+          }
+        },
+        {
+          "canonical": {
+            "fitted_state_sha256": "4373b69a0278806f0aeec047f1921f79a5436ac328694be72fc734f7af64b0b0",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192801,
+          "fold": 1,
+          "permutation_seed": 193001,
+          "permuted": {
+            "fitted_state_sha256": "a84bbaecca5d28e58325cccb48902626334e4923c343dc5501656e7c43637d62",
+            "train_only_audit_events": 4
+          }
+        },
+        {
+          "canonical": {
+            "fitted_state_sha256": "bf24dfee111464fdb106f85ce6a6d3b5839a56a7df60c80285f7dfc1569898be",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192802,
+          "fold": 2,
+          "permutation_seed": 193002,
+          "permuted": {
+            "fitted_state_sha256": "e8c1242ee426538839a457cf95025304e41ae528de63f22e1b0575b02d1c8f03",
+            "train_only_audit_events": 4
+          }
+        },
+        {
+          "canonical": {
+            "fitted_state_sha256": "75a0b17eb8bea66afcf05fd7525b320eba777a117ca2a9249396c0f1f2a13cd7",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192803,
+          "fold": 3,
+          "permutation_seed": 193003,
+          "permuted": {
+            "fitted_state_sha256": "574ab3ac9d0fae2f296bddcec7b259f50e6a02f74c9f13ed0c0a1ab3625f8575",
+            "train_only_audit_events": 4
+          }
+        },
+        {
+          "canonical": {
+            "fitted_state_sha256": "e4254774f39c65bd5c038cc5edf75847fcb4789d84c5fd0efdf7702b12debc67",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192804,
+          "fold": 4,
+          "permutation_seed": 193004,
+          "permuted": {
+            "fitted_state_sha256": "7b946dc946e42f7f751f4b4c0d70c3a9f3a4da81429c3241227d265a5b4337dd",
+            "train_only_audit_events": 4
+          }
+        }
+      ],
+      "jaccard": 0.0,
+      "permuted": {
+        "pr_auc": 0.6958321495240559,
+        "prevalence": 0.017833333333333333,
+        "roc_auc": 0.9870111123545463
+      },
+      "repeat": 0,
+      "selected_by_both": 0,
+      "selected_by_exactly_one": 236,
+      "selected_canonical": 129,
+      "selected_permuted": 107,
+      "signed_auc_difference": -0.0028374609933754513,
+      "status": "eligible"
+    },
+    {
+      "absolute_auc_difference": 0.004164370343915591,
+      "canonical": {
+        "pr_auc": 0.7580098069711937,
+        "prevalence": 0.023333333333333334,
+        "roc_auc": 0.9915208434103174
+      },
+      "expected_random_set_jaccard": 0.011845701186721097,
+      "fit_audit": [
+        {
+          "canonical": {
+            "fitted_state_sha256": "eb5639cbe96969e606623df1a4912e021752f4f636b5b6c451f8e32949b801a8",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192805,
+          "fold": 0,
+          "permutation_seed": 193005,
+          "permuted": {
+            "fitted_state_sha256": "478a267f65c3d6bdcd5acbfc329e498da18ae19f1f6025d46698944edd5b2dbf",
+            "train_only_audit_events": 4
+          }
+        },
+        {
+          "canonical": {
+            "fitted_state_sha256": "223571d2cf864c91dac048b67c69f9401068c0df9451dbed1dafbebf0cd12f52",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192806,
+          "fold": 1,
+          "permutation_seed": 193006,
+          "permuted": {
+            "fitted_state_sha256": "3d953fe922e91d5efe111ff2bac3a98a069286c1348e5c84ba64532c4533894a",
+            "train_only_audit_events": 4
+          }
+        },
+        {
+          "canonical": {
+            "fitted_state_sha256": "f9a033f2d97f307058fbe9fd27cbf0f3a0cd158d153ba08e503683f5f93f161e",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192807,
+          "fold": 2,
+          "permutation_seed": 193007,
+          "permuted": {
+            "fitted_state_sha256": "514aac7f9c1f7d5f5c96b4da4391a27dea399363f126ae858f513f3a5b6b9dd1",
+            "train_only_audit_events": 4
+          }
+        },
+        {
+          "canonical": {
+            "fitted_state_sha256": "b4daf4b0e31fe0ee1943a519e5de711202ad1ab75fe462afd0c8e491cb135781",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192808,
+          "fold": 3,
+          "permutation_seed": 193008,
+          "permuted": {
+            "fitted_state_sha256": "df82a54e56624085101e38033e27ba25b3420b2e94485802eafc9605a539b430",
+            "train_only_audit_events": 4
+          }
+        },
+        {
+          "canonical": {
+            "fitted_state_sha256": "6d16fb7ba2106a89ef418eb82dba71afeae87900ee0e0dbb1b23687eda34907d",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192809,
+          "fold": 4,
+          "permutation_seed": 193009,
+          "permuted": {
+            "fitted_state_sha256": "63ca76d1cd8436806aca633f3391fb63d219c39d557c1f24fc01b4d40e6650d3",
+            "train_only_audit_events": 4
+          }
+        }
+      ],
+      "jaccard": 0.007194244604316547,
+      "permuted": {
+        "pr_auc": 0.6913046070438403,
+        "prevalence": 0.023333333333333334,
+        "roc_auc": 0.9873564730664018
+      },
+      "repeat": 1,
+      "selected_by_both": 2,
+      "selected_by_exactly_one": 276,
+      "selected_canonical": 140,
+      "selected_permuted": 140,
+      "signed_auc_difference": -0.004164370343915591,
+      "status": "eligible"
+    },
+    {
+      "absolute_auc_difference": 0.0009618157894809576,
+      "canonical": {
+        "pr_auc": 0.7220656022189507,
+        "prevalence": 0.024,
+        "roc_auc": 0.9903827883504862
+      },
+      "expected_random_set_jaccard": 0.010377291489688311,
+      "fit_audit": [
+        {
+          "canonical": {
+            "fitted_state_sha256": "812ee73dde74705402e274839cbdef1fd4800d1860703a347154baf9bb31499f",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192810,
+          "fold": 0,
+          "permutation_seed": 193010,
+          "permuted": {
+            "fitted_state_sha256": "2b1666e0f961cd917d9e78b115be4538e1078d5e97e0af166c195d7982c65b94",
+            "train_only_audit_events": 4
+          }
+        },
+        {
+          "canonical": {
+            "fitted_state_sha256": "c5617086d0a7d25d9a2757108c403a95815ee3d8b0686f5094b229d4c7fc3eaf",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192811,
+          "fold": 1,
+          "permutation_seed": 193011,
+          "permuted": {
+            "fitted_state_sha256": "9460a9b86fefe5508e66d53b7850f8600431071ebc34e1cd9d83ed5ac93f5678",
+            "train_only_audit_events": 4
+          }
+        },
+        {
+          "canonical": {
+            "fitted_state_sha256": "7784baae0661c0f093a9553d9b3adf5f21ac844616520fbdbcbe3b7e1ef5306d",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192812,
+          "fold": 2,
+          "permutation_seed": 193012,
+          "permuted": {
+            "fitted_state_sha256": "50a5b969af865c6faf3ac6531f657e055b4a219ecb0b5c693c8ec52e1edd9c0c",
+            "train_only_audit_events": 4
+          }
+        },
+        {
+          "canonical": {
+            "fitted_state_sha256": "88a17c49c5b7f23db9a42d4c55a7842411ff1017e6688c5b98d6c2006ba2c587",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192813,
+          "fold": 3,
+          "permutation_seed": 193013,
+          "permuted": {
+            "fitted_state_sha256": "7013a027d7d73ce2cb6ea47f8e183c98cc3fba886c38225f3c76c0a13bd46033",
+            "train_only_audit_events": 4
+          }
+        },
+        {
+          "canonical": {
+            "fitted_state_sha256": "173410f90b6c73f92cef80310fa23fd085389c60e9993eebd1918347d0295810",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192814,
+          "fold": 4,
+          "permutation_seed": 193014,
+          "permuted": {
+            "fitted_state_sha256": "da67eb91df32c4c2eed9b85cb4e911ed26a33ed2fb303c2d48f6f571052d7a15",
+            "train_only_audit_events": 4
+          }
+        }
+      ],
+      "jaccard": 0.0,
+      "permuted": {
+        "pr_auc": 0.7602802618823898,
+        "prevalence": 0.017833333333333333,
+        "roc_auc": 0.9894209725610053
+      },
+      "repeat": 2,
+      "selected_by_both": 0,
+      "selected_by_exactly_one": 251,
+      "selected_canonical": 144,
+      "selected_permuted": 107,
+      "signed_auc_difference": -0.0009618157894809576,
+      "status": "eligible"
+    },
+    {
+      "absolute_auc_difference": 0.0038367458010984956,
+      "canonical": {
+        "pr_auc": 0.7243510986772494,
+        "prevalence": 0.02,
+        "roc_auc": 0.9903904615451461
+      },
+      "expected_random_set_jaccard": 0.00965248942879383,
+      "fit_audit": [
+        {
+          "canonical": {
+            "fitted_state_sha256": "8cd4c4a3064adbc2c40e15c5d9755424d23ea49cf92f710a8a3273305ea896cf",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192815,
+          "fold": 0,
+          "permutation_seed": 193015,
+          "permuted": {
+            "fitted_state_sha256": "3d5ce2e2bc41b5d2e8972265f6e9910e73a3f856b594f7021fcdb18ad0551441",
+            "train_only_audit_events": 4
+          }
+        },
+        {
+          "canonical": {
+            "fitted_state_sha256": "64132f63defcd2b2a3e854a1a2c5b9912587868e557f0e68d60f59187cc91fae",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192816,
+          "fold": 1,
+          "permutation_seed": 193016,
+          "permuted": {
+            "fitted_state_sha256": "2d13534caeaccf7d562fe916b74f3356db821468612e2129d5a7cd09e706f158",
+            "train_only_audit_events": 4
+          }
+        },
+        {
+          "canonical": {
+            "fitted_state_sha256": "41c00877bd4c887980562bc6fe379431fcb43871ff492529857dcd7ac03b1d80",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192817,
+          "fold": 2,
+          "permutation_seed": 193017,
+          "permuted": {
+            "fitted_state_sha256": "c7d63c3c06fe1634605d08002178d37f5fad32eef573751747f38b68236b9647",
+            "train_only_audit_events": 4
+          }
+        },
+        {
+          "canonical": {
+            "fitted_state_sha256": "0452a63c27465662f6089da3485d02ec937e50ab52ee6374624af53d8dc213cd",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192818,
+          "fold": 3,
+          "permutation_seed": 193018,
+          "permuted": {
+            "fitted_state_sha256": "ea9dac9e89f552461d5037131b632ec582348cfc1d171ccf02ee5acafa92ec7a",
+            "train_only_audit_events": 4
+          }
+        },
+        {
+          "canonical": {
+            "fitted_state_sha256": "2efb43fb6e07bde4bd53547ef17218b4d0559fbefa2242b8eea781671559919b",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192819,
+          "fold": 4,
+          "permutation_seed": 193019,
+          "permuted": {
+            "fitted_state_sha256": "cfbb7784be342a5615d85bad4910c9a89fd78c648c78aa08d9913a05bcc67e80",
+            "train_only_audit_events": 4
+          }
+        }
+      ],
+      "jaccard": 0.00881057268722467,
+      "permuted": {
+        "pr_auc": 0.8035557380035794,
+        "prevalence": 0.018166666666666664,
+        "roc_auc": 0.9942272073462446
+      },
+      "repeat": 3,
+      "selected_by_both": 2,
+      "selected_by_exactly_one": 225,
+      "selected_canonical": 120,
+      "selected_permuted": 109,
+      "signed_auc_difference": 0.0038367458010984956,
+      "status": "eligible"
+    },
+    {
+      "absolute_auc_difference": 0.0041376972571737225,
+      "canonical": {
+        "pr_auc": 0.7910922782695496,
+        "prevalence": 0.02266666666666667,
+        "roc_auc": 0.9895647977996067
+      },
+      "expected_random_set_jaccard": 0.009850127399924613,
+      "fit_audit": [
+        {
+          "canonical": {
+            "fitted_state_sha256": "8be9c34adcf6538375cd5a3517b3ae9481768fbf47be7d558baa4afee0b1862f",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192820,
+          "fold": 0,
+          "permutation_seed": 193020,
+          "permuted": {
+            "fitted_state_sha256": "902c875e308acc210da8bb955e06ae4b1c682f1e7b1e1a64904fd6053342343a",
+            "train_only_audit_events": 4
+          }
+        },
+        {
+          "canonical": {
+            "fitted_state_sha256": "e82f9c6faa93a7f0dccdc77a278c42b9a5ba6d70ab74b2502aab7c2094ff9360",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192821,
+          "fold": 1,
+          "permutation_seed": 193021,
+          "permuted": {
+            "fitted_state_sha256": "a46a0486d209801e48ab11ffcb929b9604e5722ed365ce7cf673ddf52ef90aba",
+            "train_only_audit_events": 4
+          }
+        },
+        {
+          "canonical": {
+            "fitted_state_sha256": "091e950084023beb97549f33154d57b670378b0bfb16cda70165f1baa3cdfa50",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192822,
+          "fold": 2,
+          "permutation_seed": 193022,
+          "permuted": {
+            "fitted_state_sha256": "cde06c45d41859cbf83133acb2053df87f9973db8275655a7060c74e2948cd63",
+            "train_only_audit_events": 4
+          }
+        },
+        {
+          "canonical": {
+            "fitted_state_sha256": "2c635cc919c075ab7e4ada549072d5d5b2dcb8cfed17d0aae7c5ccb0ff1e0360",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192823,
+          "fold": 3,
+          "permutation_seed": 193023,
+          "permuted": {
+            "fitted_state_sha256": "59c40616fb9624955ec6c311347a913e21473c88ebf2d4dea89beed47f851ba4",
+            "train_only_audit_events": 4
+          }
+        },
+        {
+          "canonical": {
+            "fitted_state_sha256": "f5e7ebe599800d3f493a1692f49e64b68098451bcb998a825156bcf6d43e64da",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192824,
+          "fold": 4,
+          "permutation_seed": 193024,
+          "permuted": {
+            "fitted_state_sha256": "8fece0f10f7b26bf0effdd6d46d5f2f914c4dbdca54a14df781c387aa2b8620d",
+            "train_only_audit_events": 4
+          }
+        }
+      ],
+      "jaccard": 0.01276595744680851,
+      "permuted": {
+        "pr_auc": 0.5857094745769453,
+        "prevalence": 0.017,
+        "roc_auc": 0.985427100542433
+      },
+      "repeat": 4,
+      "selected_by_both": 3,
+      "selected_by_exactly_one": 232,
+      "selected_canonical": 136,
+      "selected_permuted": 102,
+      "signed_auc_difference": -0.0041376972571737225,
+      "status": "eligible"
+    },
+    {
+      "absolute_auc_difference": 0.0024413573397037425,
+      "canonical": {
+        "pr_auc": 0.7679160252193011,
+        "prevalence": 0.02,
+        "roc_auc": 0.9934030772689869
+      },
+      "expected_random_set_jaccard": 0.009265735130454403,
+      "fit_audit": [
+        {
+          "canonical": {
+            "fitted_state_sha256": "cedcf77f829a4e4fead87317fc5823863125bafe502ad40648cce2eca80bda1c",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192825,
+          "fold": 0,
+          "permutation_seed": 193025,
+          "permuted": {
+            "fitted_state_sha256": "874f79c45d94c9dba3deed75337af6d19c7d003ac5a15133e7efd61d320f0c2b",
+            "train_only_audit_events": 4
+          }
+        },
+        {
+          "canonical": {
+            "fitted_state_sha256": "59d84de8844086383a49d6d72e0ebdd15a6e91d6287390d2c022c322ebd1a028",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192826,
+          "fold": 1,
+          "permutation_seed": 193026,
+          "permuted": {
+            "fitted_state_sha256": "1574847e22d2afb396ff853b390118fdf57de26fe79023972b72b8421479498a",
+            "train_only_audit_events": 4
+          }
+        },
+        {
+          "canonical": {
+            "fitted_state_sha256": "46812b6788c676eb7d399ad5f5d147d0f7e5c34f7d8e4ee9ea78c82165fcc7a1",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192827,
+          "fold": 2,
+          "permutation_seed": 193027,
+          "permuted": {
+            "fitted_state_sha256": "d5a18b87f49b83ddebbc6993aa401c6e5b4cf643fa21e67b8c3922a80f075b89",
+            "train_only_audit_events": 4
+          }
+        },
+        {
+          "canonical": {
+            "fitted_state_sha256": "c7c02771873298aeb3d0f418d95ee0aca46d92818e64b7c7306b030d686d95e3",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192828,
+          "fold": 3,
+          "permutation_seed": 193028,
+          "permuted": {
+            "fitted_state_sha256": "331b6860693a4c5169edffcc8c31e33c6ac456ca8d90e94116c664a7e8348c5b",
+            "train_only_audit_events": 4
+          }
+        },
+        {
+          "canonical": {
+            "fitted_state_sha256": "5186aa1debf114b00890e0b75334ef2cf7096afa115689c1d27ecbd96c58d15a",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192829,
+          "fold": 4,
+          "permutation_seed": 193029,
+          "permuted": {
+            "fitted_state_sha256": "80f7c46859fcf7ff8964d52144e10fab0a8d01a5849a5cb6a1d51fdb61fd9ebf",
+            "train_only_audit_events": 4
+          }
+        }
+      ],
+      "jaccard": 0.0,
+      "permuted": {
+        "pr_auc": 0.6183435146022804,
+        "prevalence": 0.016833333333333332,
+        "roc_auc": 0.9909617199292832
+      },
+      "repeat": 5,
+      "selected_by_both": 0,
+      "selected_by_exactly_one": 221,
+      "selected_canonical": 120,
+      "selected_permuted": 101,
+      "signed_auc_difference": -0.0024413573397037425,
+      "status": "eligible"
+    },
+    {
+      "absolute_auc_difference": 0.0029635312202094255,
+      "canonical": {
+        "pr_auc": 0.7266069573362575,
+        "prevalence": 0.024333333333333335,
+        "roc_auc": 0.9907481879611932
+      },
+      "expected_random_set_jaccard": 0.011140226930333515,
+      "fit_audit": [
+        {
+          "canonical": {
+            "fitted_state_sha256": "d66fd1fa164f61fdf3d1aec337c46d9ab14cdab04586c237a2c96d7c12aa3d71",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192830,
+          "fold": 0,
+          "permutation_seed": 193030,
+          "permuted": {
+            "fitted_state_sha256": "15a5df02b15272fc7a0510d5a9de1d9a105dec3a0bd7f7b579083a6ce6cc2158",
+            "train_only_audit_events": 4
+          }
+        },
+        {
+          "canonical": {
+            "fitted_state_sha256": "13d719c0e1784077748e76790b76f9d1393530288ceb904f46bac5cde3ad941b",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192831,
+          "fold": 1,
+          "permutation_seed": 193031,
+          "permuted": {
+            "fitted_state_sha256": "3d0d6025872d91a0e3ae240948eadd56c5e01e6ec22ceafab82d054c74a558e2",
+            "train_only_audit_events": 4
+          }
+        },
+        {
+          "canonical": {
+            "fitted_state_sha256": "953fed6b772ba4ab9a81d11311aec352e7295014eadc082080fedaee31699abd",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192832,
+          "fold": 2,
+          "permutation_seed": 193032,
+          "permuted": {
+            "fitted_state_sha256": "9f9e6b05721ac75171f69ef30b48265d3fa334fec6051af410c0b58d87cde467",
+            "train_only_audit_events": 4
+          }
+        },
+        {
+          "canonical": {
+            "fitted_state_sha256": "2978b326b8a5d5deedda2fa557d86a2f6d802528f7a195e65ea12f175ddeb8e4",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192833,
+          "fold": 3,
+          "permutation_seed": 193033,
+          "permuted": {
+            "fitted_state_sha256": "c931b96311982b442efb475ad01bd5bb84fedb1861147e9a029ba0508d3f3bdf",
+            "train_only_audit_events": 4
+          }
+        },
+        {
+          "canonical": {
+            "fitted_state_sha256": "cca3a1b620311577e2146c87c5b1e80095e762e1c7d59b41d01f6717f8f6bf7a",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192834,
+          "fold": 4,
+          "permutation_seed": 193034,
+          "permuted": {
+            "fitted_state_sha256": "0c6723aaad38bce988248ee61452c7929f1513247ad034fd58dd1f69192d8742",
+            "train_only_audit_events": 4
+          }
+        }
+      ],
+      "jaccard": 0.015267175572519083,
+      "permuted": {
+        "pr_auc": 0.7365861641850084,
+        "prevalence": 0.02,
+        "roc_auc": 0.9937117191814027
+      },
+      "repeat": 6,
+      "selected_by_both": 4,
+      "selected_by_exactly_one": 258,
+      "selected_canonical": 146,
+      "selected_permuted": 120,
+      "signed_auc_difference": 0.0029635312202094255,
+      "status": "eligible"
+    },
+    {
+      "absolute_auc_difference": 0.0013672261093699012,
+      "canonical": {
+        "pr_auc": 0.7189956616106634,
+        "prevalence": 0.02,
+        "roc_auc": 0.9914486544599411
+      },
+      "expected_random_set_jaccard": 0.00955834061178365,
+      "fit_audit": [
+        {
+          "canonical": {
+            "fitted_state_sha256": "3fc626226a2fb42f3f48353fbf0ca0c915978be7418bc8a948a9435ad7fb1649",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192835,
+          "fold": 0,
+          "permutation_seed": 193035,
+          "permuted": {
+            "fitted_state_sha256": "e1e4333a153513d25b3682aaecb066ebc5c420caa0159e8ac30313d64226a05f",
+            "train_only_audit_events": 4
+          }
+        },
+        {
+          "canonical": {
+            "fitted_state_sha256": "5506b3a9fe9dd618cc88508624713ffda1d1a22ce021f219f894a697b2b9d942",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192836,
+          "fold": 1,
+          "permutation_seed": 193036,
+          "permuted": {
+            "fitted_state_sha256": "796e90a6b1dbf48036e9ca7d7d892c28263798dbf33ec4f996be2c06a98e147b",
+            "train_only_audit_events": 4
+          }
+        },
+        {
+          "canonical": {
+            "fitted_state_sha256": "f991e6a2f3c45bbe86f6ebd4102559bdc8af718d63c577fce7845b46c267dfff",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192837,
+          "fold": 2,
+          "permutation_seed": 193037,
+          "permuted": {
+            "fitted_state_sha256": "a106183ef0f77d6a1c987be18a29fccfce7320c8af3a68b84e3a287a325a89c4",
+            "train_only_audit_events": 4
+          }
+        },
+        {
+          "canonical": {
+            "fitted_state_sha256": "c2a1768a0d19cb8f066aa4808e22f97bd4c09298a1048f33e8653875980a4a83",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192838,
+          "fold": 3,
+          "permutation_seed": 193038,
+          "permuted": {
+            "fitted_state_sha256": "1196b1b2e949961d5676e4176c2a7c46ba28b146df16a7bfc347b3e706b6912a",
+            "train_only_audit_events": 4
+          }
+        },
+        {
+          "canonical": {
+            "fitted_state_sha256": "ad543b1194e5d9417a52730779ded134bf5fd2f71497cce18ff53e875354d1bc",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192839,
+          "fold": 4,
+          "permutation_seed": 193039,
+          "permuted": {
+            "fitted_state_sha256": "e7e4864a77ba675a19322ea0e97e1303a870ca1f47f7484aa989e45de4da4124",
+            "train_only_audit_events": 4
+          }
+        }
+      ],
+      "jaccard": 0.013392857142857142,
+      "permuted": {
+        "pr_auc": 0.6892962118944338,
+        "prevalence": 0.017833333333333333,
+        "roc_auc": 0.9900814283505712
+      },
+      "repeat": 7,
+      "selected_by_both": 3,
+      "selected_by_exactly_one": 221,
+      "selected_canonical": 120,
+      "selected_permuted": 107,
+      "signed_auc_difference": -0.0013672261093699012,
+      "status": "eligible"
+    },
+    {
+      "absolute_auc_difference": 0.002022451177897344,
+      "canonical": {
+        "pr_auc": 0.8011739494752845,
+        "prevalence": 0.02333333333333333,
+        "roc_auc": 0.9939927229797643
+      },
+      "expected_random_set_jaccard": 0.011403499246627737,
+      "fit_audit": [
+        {
+          "canonical": {
+            "fitted_state_sha256": "8a0b060a9e7b3f63d80bf5deb7f824efa16d334ea700cd0d9c7cbf75f208a657",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192840,
+          "fold": 0,
+          "permutation_seed": 193040,
+          "permuted": {
+            "fitted_state_sha256": "7f2a684e0ead469e5a671bd461b64ea1f06493ed3b0d749e8f304830b4f9c8d3",
+            "train_only_audit_events": 4
+          }
+        },
+        {
+          "canonical": {
+            "fitted_state_sha256": "3e647c56756173f59f43ac881f6b52dd364d92022727861bebf91aee7efef890",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192841,
+          "fold": 1,
+          "permutation_seed": 193041,
+          "permuted": {
+            "fitted_state_sha256": "a888ad3e82b7a84b27e78ca0a1330ea1b5c7cf46ae0c19d779dae1bbcd4e60e0",
+            "train_only_audit_events": 4
+          }
+        },
+        {
+          "canonical": {
+            "fitted_state_sha256": "f08581cb01c2ad23632ac3cc6860b98657c4f1625541e42f42049d43caf833e0",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192842,
+          "fold": 2,
+          "permutation_seed": 193042,
+          "permuted": {
+            "fitted_state_sha256": "78b3622fe5d73e8b5f9e93a1386ccee357fac55c9bc7390f263f642708431d71",
+            "train_only_audit_events": 4
+          }
+        },
+        {
+          "canonical": {
+            "fitted_state_sha256": "d6bbadb21a1a567df9d38a58db41ea7722a48f79469d6f1e3bcd0987ba401518",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192843,
+          "fold": 3,
+          "permutation_seed": 193043,
+          "permuted": {
+            "fitted_state_sha256": "cbd24d7dfc618881a961a67fedffd31d92c188c67ac1313ba37f998e296bfd5e",
+            "train_only_audit_events": 4
+          }
+        },
+        {
+          "canonical": {
+            "fitted_state_sha256": "f39140088dbea705391b393f10851044cae82940c2ac05d160569417f2f92809",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192844,
+          "fold": 4,
+          "permutation_seed": 193044,
+          "permuted": {
+            "fitted_state_sha256": "04ad31ce92e283abc88f29a39abd4a655777abfa336071a43a2c3385632f0fbe",
+            "train_only_audit_events": 4
+          }
+        }
+      ],
+      "jaccard": 0.0,
+      "permuted": {
+        "pr_auc": 0.7694905412778816,
+        "prevalence": 0.021666666666666667,
+        "roc_auc": 0.9919702718018669
+      },
+      "repeat": 8,
+      "selected_by_both": 0,
+      "selected_by_exactly_one": 270,
+      "selected_canonical": 140,
+      "selected_permuted": 130,
+      "signed_auc_difference": -0.002022451177897344,
+      "status": "eligible"
+    },
+    {
+      "absolute_auc_difference": 0.0003790863698792668,
+      "canonical": {
+        "pr_auc": 0.729973849010327,
+        "prevalence": 0.024333333333333335,
+        "roc_auc": 0.9888822644392029
+      },
+      "expected_random_set_jaccard": 0.008437540598267106,
+      "fit_audit": [
+        {
+          "canonical": {
+            "fitted_state_sha256": "11fb328f4c3b22967680cd05c5a2ec16eb5a0489da112e2ac4ec601226b3e5d5",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192845,
+          "fold": 0,
+          "permutation_seed": 193045,
+          "permuted": {
+            "fitted_state_sha256": "399f556e7b642b61f63cbb7564c872e6c4319ef89c04d80d949524330de5fcda",
+            "train_only_audit_events": 4
+          }
+        },
+        {
+          "canonical": {
+            "fitted_state_sha256": "9fe2ea084d3acfcd4bda285ff6da83b8496825d814210eeb9558ca453219474c",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192846,
+          "fold": 1,
+          "permutation_seed": 193046,
+          "permuted": {
+            "fitted_state_sha256": "6a98c4ef6251abc29ae4a449679770d5481936afbe9b9a0097a55e6d4472b36c",
+            "train_only_audit_events": 4
+          }
+        },
+        {
+          "canonical": {
+            "fitted_state_sha256": "add247c5f0634d5b5ee2ff038c8d6a7983896ff1ba1da0e83896a70f7ce2d76d",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192847,
+          "fold": 2,
+          "permutation_seed": 193047,
+          "permuted": {
+            "fitted_state_sha256": "6a7c1cfad8b823d251dbf98b7a4af6d151a03304d10d5fd2ffdddc094b4dc05e",
+            "train_only_audit_events": 4
+          }
+        },
+        {
+          "canonical": {
+            "fitted_state_sha256": "7efc431085bfa4ed2be53dd97488d5536300a592608f107aaf1f875bc2581cb2",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192848,
+          "fold": 3,
+          "permutation_seed": 193048,
+          "permuted": {
+            "fitted_state_sha256": "6ca1d16f3ae6a835285b864d6ec137d12f1ffed0d6ace8c54b35b1719a5d5166",
+            "train_only_audit_events": 4
+          }
+        },
+        {
+          "canonical": {
+            "fitted_state_sha256": "3e1b7e1f07c5c3c2da9eb0f7e0ac28ad01922b1597a37f371394d510143a418d",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192849,
+          "fold": 4,
+          "permutation_seed": 193049,
+          "permuted": {
+            "fitted_state_sha256": "431bed7916e4497c54e6ba4ffb3c9d4c38350d69d434284ec8e9417862c4dbb2",
+            "train_only_audit_events": 4
+          }
+        }
+      ],
+      "jaccard": 0.00909090909090909,
+      "permuted": {
+        "pr_auc": 0.6210104766124875,
+        "prevalence": 0.012666666666666668,
+        "roc_auc": 0.9885031780693236
+      },
+      "repeat": 9,
+      "selected_by_both": 2,
+      "selected_by_exactly_one": 218,
+      "selected_canonical": 146,
+      "selected_permuted": 76,
+      "signed_auc_difference": -0.0003790863698792668,
+      "status": "eligible"
+    },
+    {
+      "absolute_auc_difference": 0.00010067907924526942,
+      "canonical": {
+        "pr_auc": 0.6977585852665336,
+        "prevalence": 0.019,
+        "roc_auc": 0.9923615886823811
+      },
+      "expected_random_set_jaccard": 0.010485007008938257,
+      "fit_audit": [
+        {
+          "canonical": {
+            "fitted_state_sha256": "7841249862e8936f55fa0e7ec27b72cb62cb021adc94986244e2cb73bd57b279",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192850,
+          "fold": 0,
+          "permutation_seed": 193050,
+          "permuted": {
+            "fitted_state_sha256": "6e77e8338bd3fe041cd01240e177a903475e63f1151bf7e45d47bbc54e581176",
+            "train_only_audit_events": 4
+          }
+        },
+        {
+          "canonical": {
+            "fitted_state_sha256": "06940fdad805cd52f708c8faf69d16f843d52b1353de5655f3b83909b5fb010d",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192851,
+          "fold": 1,
+          "permutation_seed": 193051,
+          "permuted": {
+            "fitted_state_sha256": "9e4bbc3081040dbac5e96caab567a82bf10b3bfe0eaa4f52cae63ce6920b3455",
+            "train_only_audit_events": 4
+          }
+        },
+        {
+          "canonical": {
+            "fitted_state_sha256": "51d1e8f22b4dce527a6b90348e0f7d652ab432cc1fa67b2f5772a0cea66d9037",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192852,
+          "fold": 2,
+          "permutation_seed": 193052,
+          "permuted": {
+            "fitted_state_sha256": "c583ae0e4bd24c85c8b24bada77688dc6d70f5450386ea355dfd7d934bb6a794",
+            "train_only_audit_events": 4
+          }
+        },
+        {
+          "canonical": {
+            "fitted_state_sha256": "dbff266f092f684ef97a2ba7960ea00dba2ff34f9b0f09f1e75c9e528f2c2e89",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192853,
+          "fold": 3,
+          "permutation_seed": 193053,
+          "permuted": {
+            "fitted_state_sha256": "30de86adbbfd5b68cc717dab94edd4a9f0abc69ffc6e822f4b1802e34c368521",
+            "train_only_audit_events": 4
+          }
+        },
+        {
+          "canonical": {
+            "fitted_state_sha256": "ea0145112a6fe4a36db2d1b88792b05f6d1c0b99f1046abe465adcbde91c0e61",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192854,
+          "fold": 4,
+          "permutation_seed": 193054,
+          "permuted": {
+            "fitted_state_sha256": "28c6c4c328e63acceef4d572a5590fa8b5198a10fd1aee8bdf69b8ae8a55f95f",
+            "train_only_audit_events": 4
+          }
+        }
+      ],
+      "jaccard": 0.0,
+      "permuted": {
+        "pr_auc": 0.8194612590570534,
+        "prevalence": 0.022666666666666665,
+        "roc_auc": 0.9922609096031358
+      },
+      "repeat": 10,
+      "selected_by_both": 0,
+      "selected_by_exactly_one": 250,
+      "selected_canonical": 114,
+      "selected_permuted": 136,
+      "signed_auc_difference": -0.00010067907924526942,
+      "status": "eligible"
+    },
+    {
+      "absolute_auc_difference": 0.003830196510610673,
+      "canonical": {
+        "pr_auc": 0.7256803856809466,
+        "prevalence": 0.023833333333333335,
+        "roc_auc": 0.9896678284883971
+      },
+      "expected_random_set_jaccard": 0.009945175719351253,
+      "fit_audit": [
+        {
+          "canonical": {
+            "fitted_state_sha256": "7e6589b36ee940d9902c34e08b9c57cb73455403eb44cf81beca82d3484e6de9",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192855,
+          "fold": 0,
+          "permutation_seed": 193055,
+          "permuted": {
+            "fitted_state_sha256": "1c51a7eb17d9a602cb80d1d5bec21a0871d832a09bb266f5177cc16d2cea5def",
+            "train_only_audit_events": 4
+          }
+        },
+        {
+          "canonical": {
+            "fitted_state_sha256": "30f003fe57956ac57534819049f1201f6a36eeab60da091a3b035ccca5f2fd42",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192856,
+          "fold": 1,
+          "permutation_seed": 193056,
+          "permuted": {
+            "fitted_state_sha256": "c6eac8a7ffea901cdbe641e173a235bdf21fa62eea1d63c86da459b1ccdc7e02",
+            "train_only_audit_events": 4
+          }
+        },
+        {
+          "canonical": {
+            "fitted_state_sha256": "426c843836935f8359a3724ee2443a0d2b61fab45dc862942a2de70c6119b837",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192857,
+          "fold": 2,
+          "permutation_seed": 193057,
+          "permuted": {
+            "fitted_state_sha256": "80ef560e943ec44138e286bb8d89358e696608941847eb664e782bc000419230",
+            "train_only_audit_events": 4
+          }
+        },
+        {
+          "canonical": {
+            "fitted_state_sha256": "6d12b0d4650ce9f280c38f52ee8787f19599ef3eafad471eced35951e2e8ade9",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192858,
+          "fold": 3,
+          "permutation_seed": 193058,
+          "permuted": {
+            "fitted_state_sha256": "40a5337d406004c94603dd4e691a14dd69a51e93c22a4fda6684305ffbef27cc",
+            "train_only_audit_events": 4
+          }
+        },
+        {
+          "canonical": {
+            "fitted_state_sha256": "2939f5d2231e3411b0f78de71d429e3969a300593c3dd3cc096ab524f8dd3acd",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192859,
+          "fold": 4,
+          "permutation_seed": 193059,
+          "permuted": {
+            "fitted_state_sha256": "49a3c3c208c39b0283d00b8c50b8d1d374373cec6d0997c39f29aacf91e54985",
+            "train_only_audit_events": 4
+          }
+        }
+      ],
+      "jaccard": 0.016736401673640166,
+      "permuted": {
+        "pr_auc": 0.5460997616647589,
+        "prevalence": 0.016666666666666666,
+        "roc_auc": 0.9858376319777864
+      },
+      "repeat": 11,
+      "selected_by_both": 4,
+      "selected_by_exactly_one": 235,
+      "selected_canonical": 143,
+      "selected_permuted": 100,
+      "signed_auc_difference": -0.003830196510610673,
+      "status": "eligible"
+    },
+    {
+      "absolute_auc_difference": 0.0024157401473434703,
+      "canonical": {
+        "pr_auc": 0.7738070063172252,
+        "prevalence": 0.014833333333333332,
+        "roc_auc": 0.9943365145978238
+      },
+      "expected_random_set_jaccard": 0.008978775898754447,
+      "fit_audit": [
+        {
+          "canonical": {
+            "fitted_state_sha256": "7b5f00f30bb8a61a8452512c05757a37ba4871a97c38d882bee035c11593f99d",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192860,
+          "fold": 0,
+          "permutation_seed": 193060,
+          "permuted": {
+            "fitted_state_sha256": "f06bd02016052f1c73ea6ca3eb00492397efb6845e4a258cde1b2d1beb056080",
+            "train_only_audit_events": 4
+          }
+        },
+        {
+          "canonical": {
+            "fitted_state_sha256": "4da3e5c24d81c5e018161f3af684a3ecd490705ea922cb5eebb706c280821700",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192861,
+          "fold": 1,
+          "permutation_seed": 193061,
+          "permuted": {
+            "fitted_state_sha256": "178496fbac018334bf1631a7f0b5f1ab3a70cf0b4fe602800ac7056d9384abc6",
+            "train_only_audit_events": 4
+          }
+        },
+        {
+          "canonical": {
+            "fitted_state_sha256": "575ba1c1b5235a3fdbee8103b1c736d27d6be1521b64bde0f83ab47497997db3",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192862,
+          "fold": 2,
+          "permutation_seed": 193062,
+          "permuted": {
+            "fitted_state_sha256": "d1402fcbad5895137f93d9edf4b6dfb3e560114ccecf8f063931edc89fe8642f",
+            "train_only_audit_events": 4
+          }
+        },
+        {
+          "canonical": {
+            "fitted_state_sha256": "db1ddb0f46455cdd79383e0b8001083e1ab57f4afd04d075890d84d1ba810a6a",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192863,
+          "fold": 3,
+          "permutation_seed": 193063,
+          "permuted": {
+            "fitted_state_sha256": "08e5cbc1ff59c098bd211eadce595b39221e28392ca506293851db0ddcd866bd",
+            "train_only_audit_events": 4
+          }
+        },
+        {
+          "canonical": {
+            "fitted_state_sha256": "3fd9b8842b5a2cb50a4d2a10da5ff38e9389eeff293c3a1c733531c90f000355",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192864,
+          "fold": 4,
+          "permutation_seed": 193064,
+          "permuted": {
+            "fitted_state_sha256": "ffab5791079ec217b1ddf5ecd298cc99158d724a1eb42816fce98836a8618c16",
+            "train_only_audit_events": 4
+          }
+        }
+      ],
+      "jaccard": 0.0091324200913242,
+      "permuted": {
+        "pr_auc": 0.7401469843925671,
+        "prevalence": 0.022,
+        "roc_auc": 0.9919207744504803
+      },
+      "repeat": 12,
+      "selected_by_both": 2,
+      "selected_by_exactly_one": 217,
+      "selected_canonical": 89,
+      "selected_permuted": 132,
+      "signed_auc_difference": -0.0024157401473434703,
+      "status": "eligible"
+    },
+    {
+      "absolute_auc_difference": 0.0030535927395204387,
+      "canonical": {
+        "pr_auc": 0.7787102489214706,
+        "prevalence": 0.017666666666666667,
+        "roc_auc": 0.9943681706343772
+      },
+      "expected_random_set_jaccard": 0.008461616136565773,
+      "fit_audit": [
+        {
+          "canonical": {
+            "fitted_state_sha256": "0281feb805eb997a9ebaaaa6547b40f364eafa86eb127ffeb386e34d69a0d299",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192865,
+          "fold": 0,
+          "permutation_seed": 193065,
+          "permuted": {
+            "fitted_state_sha256": "8c9aaff5b96d7ce1ea0db5682ee8e4fe42bd3b02fb2c3b2c4fcd91b967c1aa6d",
+            "train_only_audit_events": 4
+          }
+        },
+        {
+          "canonical": {
+            "fitted_state_sha256": "119e1140c190aade7cd00990c2d1d402b333372aee7f6683a396344d9c93efac",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192866,
+          "fold": 1,
+          "permutation_seed": 193066,
+          "permuted": {
+            "fitted_state_sha256": "64e552962b27a7bc77df3f13f83010c6bf42ba5c2c459f1b7af3cd4c815604fe",
+            "train_only_audit_events": 4
+          }
+        },
+        {
+          "canonical": {
+            "fitted_state_sha256": "f53b30a396391e8c2822346aa7b99d1e025b14da05a259538b0936c4aac93e83",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192867,
+          "fold": 2,
+          "permutation_seed": 193067,
+          "permuted": {
+            "fitted_state_sha256": "66b02861663b671407473f0aa5b75d9e77a28afcfc711b629dc2c4cad477660e",
+            "train_only_audit_events": 4
+          }
+        },
+        {
+          "canonical": {
+            "fitted_state_sha256": "1ea5524d36bf569bbbfe0538abf556c4d8670ded429e7b8b686b6f9006cfebf8",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192868,
+          "fold": 3,
+          "permutation_seed": 193068,
+          "permuted": {
+            "fitted_state_sha256": "8213e07c082f3b55a1a6163c27006883ac9874d3864898e4e06d3dbfad15411e",
+            "train_only_audit_events": 4
+          }
+        },
+        {
+          "canonical": {
+            "fitted_state_sha256": "4141d900bc61db052da30333fdbfae120cacc71afecb227192b1ca128ffce076",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192869,
+          "fold": 4,
+          "permutation_seed": 193069,
+          "permuted": {
+            "fitted_state_sha256": "2bd8194e95eb3fbb3649fa3745a7d3dd50d8bd9016d0f9d66693dcfb5bdaa8f0",
+            "train_only_audit_events": 4
+          }
+        }
+      ],
+      "jaccard": 0.0,
+      "permuted": {
+        "pr_auc": 0.6958328543548407,
+        "prevalence": 0.01583333333333333,
+        "roc_auc": 0.9913145778948568
+      },
+      "repeat": 13,
+      "selected_by_both": 0,
+      "selected_by_exactly_one": 201,
+      "selected_canonical": 106,
+      "selected_permuted": 95,
+      "signed_auc_difference": -0.0030535927395204387,
+      "status": "eligible"
+    },
+    {
+      "absolute_auc_difference": 0.0008335109014229181,
+      "canonical": {
+        "pr_auc": 0.6984835725978582,
+        "prevalence": 0.019000000000000003,
+        "roc_auc": 0.9909951388425924
+      },
+      "expected_random_set_jaccard": 0.009716760166774408,
+      "fit_audit": [
+        {
+          "canonical": {
+            "fitted_state_sha256": "87d3a5fd401190a4073699264a7f6b1ad1a72cc08638b614ac8d349fcce39193",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192870,
+          "fold": 0,
+          "permutation_seed": 193070,
+          "permuted": {
+            "fitted_state_sha256": "6a334054c438a9967d61023ef3fdf8b505eca5c89c9dc173519db097eeec78ca",
+            "train_only_audit_events": 4
+          }
+        },
+        {
+          "canonical": {
+            "fitted_state_sha256": "016b5b4c389da64271d4874fb06d1e27a599c8fba393f2e71f0ea0ce411eda1c",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192871,
+          "fold": 1,
+          "permutation_seed": 193071,
+          "permuted": {
+            "fitted_state_sha256": "e4cd907ab38e7f69901bc0b7aeb409c581ffe27f2f01c227a444f9b8899dd6b0",
+            "train_only_audit_events": 4
+          }
+        },
+        {
+          "canonical": {
+            "fitted_state_sha256": "259c6bdeac7fe696867bee91b3ec9c5914feb4bec621447e4450367c24ce06d9",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192872,
+          "fold": 2,
+          "permutation_seed": 193072,
+          "permuted": {
+            "fitted_state_sha256": "1c6cb5c60e9c4cb8803cf24524dfc2b8105dbe04f6d131d97a515925ae00cf85",
+            "train_only_audit_events": 4
+          }
+        },
+        {
+          "canonical": {
+            "fitted_state_sha256": "7827ab6253f856971d446803297df89e600612a24215e19f1f5a67e3a7307e90",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192873,
+          "fold": 3,
+          "permutation_seed": 193073,
+          "permuted": {
+            "fitted_state_sha256": "88692ba0d8dd13a54f7f499111fa7487fb1f821c75205e03f1d841605d1f4129",
+            "train_only_audit_events": 4
+          }
+        },
+        {
+          "canonical": {
+            "fitted_state_sha256": "153678d9a4ecc0cc34d2514296f723b0dc4e51da87121b7465cdf3627d8f8a96",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192874,
+          "fold": 4,
+          "permutation_seed": 193074,
+          "permuted": {
+            "fitted_state_sha256": "7e621db39d92a8528e5ba006380e33740fd5c51ae296c3e0a5700b437dfeea41",
+            "train_only_audit_events": 4
+          }
+        }
+      ],
+      "jaccard": 0.0,
+      "permuted": {
+        "pr_auc": 0.7370152844298243,
+        "prevalence": 0.019333333333333334,
+        "roc_auc": 0.9918286497440153
+      },
+      "repeat": 14,
+      "selected_by_both": 0,
+      "selected_by_exactly_one": 230,
+      "selected_canonical": 114,
+      "selected_permuted": 116,
+      "signed_auc_difference": 0.0008335109014229181,
+      "status": "eligible"
+    },
+    {
+      "absolute_auc_difference": 0.005275390758254783,
+      "canonical": {
+        "pr_auc": 0.6647703590553473,
+        "prevalence": 0.016,
+        "roc_auc": 0.9885412437754291
+      },
+      "expected_random_set_jaccard": 0.00850854117291149,
+      "fit_audit": [
+        {
+          "canonical": {
+            "fitted_state_sha256": "3bf592e16da056e724bd508941ba6953fa0e588817a3410358c3c953644c3275",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192875,
+          "fold": 0,
+          "permutation_seed": 193075,
+          "permuted": {
+            "fitted_state_sha256": "9868d08205d04a81b714d7957c048df1e3e9e201f01840d7fa4ca41fba3e8b85",
+            "train_only_audit_events": 4
+          }
+        },
+        {
+          "canonical": {
+            "fitted_state_sha256": "a4fec7ccb72d0d72c67435f9f68cc561f3e6b9930378910a4597bc20839fca28",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192876,
+          "fold": 1,
+          "permutation_seed": 193076,
+          "permuted": {
+            "fitted_state_sha256": "9b54a93ed559f9f6c28d6370029c75d94c1e0ef1df802afb47f153a9d309ada3",
+            "train_only_audit_events": 4
+          }
+        },
+        {
+          "canonical": {
+            "fitted_state_sha256": "f8240ae28c9d9d71de670ba0435427def2c7b76ba7f64b57edb9a14104354889",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192877,
+          "fold": 2,
+          "permutation_seed": 193077,
+          "permuted": {
+            "fitted_state_sha256": "283a0aece1429cb1eaa09c602834e0f96b4dbb687939bed777bb4b8fc43214b1",
+            "train_only_audit_events": 4
+          }
+        },
+        {
+          "canonical": {
+            "fitted_state_sha256": "ef199e66443967fdb615d95fdbc93c01d61a8af7bcaa27918b3f01388323fc3a",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192878,
+          "fold": 3,
+          "permutation_seed": 193078,
+          "permuted": {
+            "fitted_state_sha256": "601c370e5f59644616a103d5de0c2aaf9798a12a91725f91e49a9746ab047c64",
+            "train_only_audit_events": 4
+          }
+        },
+        {
+          "canonical": {
+            "fitted_state_sha256": "14643ca96fe953529d8414667c4667f13483795c19db43b481dac77b9a4851b9",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192879,
+          "fold": 4,
+          "permutation_seed": 193079,
+          "permuted": {
+            "fitted_state_sha256": "f09ee35be9aa3b1af8219cc44cabbac43e71989be1f67e95c441e6f43cba20a8",
+            "train_only_audit_events": 4
+          }
+        }
+      ],
+      "jaccard": 0.041237113402061855,
+      "permuted": {
+        "pr_auc": 0.5637150684567552,
+        "prevalence": 0.017666666666666667,
+        "roc_auc": 0.9832658530171743
+      },
+      "repeat": 15,
+      "selected_by_both": 8,
+      "selected_by_exactly_one": 186,
+      "selected_canonical": 96,
+      "selected_permuted": 106,
+      "signed_auc_difference": -0.005275390758254783,
+      "status": "eligible"
+    },
+    {
+      "absolute_auc_difference": 0.0035296224281496924,
+      "canonical": {
+        "pr_auc": 0.645103639013904,
+        "prevalence": 0.018500000000000003,
+        "roc_auc": 0.9861815126491399
+      },
+      "expected_random_set_jaccard": 0.010120988745590318,
+      "fit_audit": [
+        {
+          "canonical": {
+            "fitted_state_sha256": "fa7fb8506ffe620fabf8f927c6415f2b76c34a7e051d45308cd6c0e031679232",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192880,
+          "fold": 0,
+          "permutation_seed": 193080,
+          "permuted": {
+            "fitted_state_sha256": "06329818881def957bc38596ce92896e7169fbfc2fe88d3a8f64508402b02432",
+            "train_only_audit_events": 4
+          }
+        },
+        {
+          "canonical": {
+            "fitted_state_sha256": "9a6a7de4fcd402a53fbb05b42aa0a34e2dac733a5087dece836135844320d4e5",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192881,
+          "fold": 1,
+          "permutation_seed": 193081,
+          "permuted": {
+            "fitted_state_sha256": "3d37b22aec49854985afa83dd87d8ca7d09ce96adc3ee420ea4dfb0d74649ce8",
+            "train_only_audit_events": 4
+          }
+        },
+        {
+          "canonical": {
+            "fitted_state_sha256": "ba208b1b041b6b983f1bd4e3ba65030e0de2107c7499d6ad7fb1f26a8ba1c4dd",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192882,
+          "fold": 2,
+          "permutation_seed": 193082,
+          "permuted": {
+            "fitted_state_sha256": "dc99561170b7bacf3e584a568cc9ed194c9d7ce7126823bc40876784fd6d9aab",
+            "train_only_audit_events": 4
+          }
+        },
+        {
+          "canonical": {
+            "fitted_state_sha256": "fc6b93298c54e3981d207c19ca8adc57acfd60d8026c4b99a44696058d2e514e",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192883,
+          "fold": 3,
+          "permutation_seed": 193083,
+          "permuted": {
+            "fitted_state_sha256": "ed9604f657197f4e11ac2d62c40ac753c5280c688d2cb2e70d8d03734131eff6",
+            "train_only_audit_events": 4
+          }
+        },
+        {
+          "canonical": {
+            "fitted_state_sha256": "9d403313dc52dea816b392e52dd60708cddf376954015b86a4195c878a40082f",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192884,
+          "fold": 4,
+          "permutation_seed": 193084,
+          "permuted": {
+            "fitted_state_sha256": "5759de74a07a9b2b705c3063eb4072df37e3518e549514152a20d22d54b48084",
+            "train_only_audit_events": 4
+          }
+        }
+      ],
+      "jaccard": 0.008368200836820083,
+      "permuted": {
+        "pr_auc": 0.7767605224979899,
+        "prevalence": 0.021666666666666664,
+        "roc_auc": 0.9897111350772896
+      },
+      "repeat": 16,
+      "selected_by_both": 2,
+      "selected_by_exactly_one": 237,
+      "selected_canonical": 111,
+      "selected_permuted": 130,
+      "signed_auc_difference": 0.0035296224281496924,
+      "status": "eligible"
+    },
+    {
+      "absolute_auc_difference": 0.000372265549829387,
+      "canonical": {
+        "pr_auc": 0.7259386564619525,
+        "prevalence": 0.0245,
+        "roc_auc": 0.9904941638957897
+      },
+      "expected_random_set_jaccard": 0.012357219398084256,
+      "fit_audit": [
+        {
+          "canonical": {
+            "fitted_state_sha256": "b32545b0fff84c8045e4e00ee985a1a5239219351f2e766ce4d6f9ec8344cad0",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192885,
+          "fold": 0,
+          "permutation_seed": 193085,
+          "permuted": {
+            "fitted_state_sha256": "7cbf805e00d088bf7c3d0ca28dbd7d3732b5ee8067845e6807ee98c91c3255fe",
+            "train_only_audit_events": 4
+          }
+        },
+        {
+          "canonical": {
+            "fitted_state_sha256": "9cc0bd5e985a8b8c9cf16b682f3734f85087eede7a86cb06a459c9d4d761943a",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192886,
+          "fold": 1,
+          "permutation_seed": 193086,
+          "permuted": {
+            "fitted_state_sha256": "cfd4d929f8482f5d8a3666c805cb23513300bd1af2e30665539a1f90ffbc2c17",
+            "train_only_audit_events": 4
+          }
+        },
+        {
+          "canonical": {
+            "fitted_state_sha256": "ecf2597771d2dde821813b1a62a81eb443bcef970f284d4a74381d75dbe6cbc3",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192887,
+          "fold": 2,
+          "permutation_seed": 193087,
+          "permuted": {
+            "fitted_state_sha256": "4a13940988176ec8ea9bac758090ebd52873cf1a99453ecda94a9d210afe11c0",
+            "train_only_audit_events": 4
+          }
+        },
+        {
+          "canonical": {
+            "fitted_state_sha256": "e6e74a2c7be3e1d2665ed8c95d88a8af8a9a052375b3e556d9ed099fc9a223d9",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192888,
+          "fold": 3,
+          "permutation_seed": 193088,
+          "permuted": {
+            "fitted_state_sha256": "c617ca7d98590a070d3e5c3357144d1ca4dc3d0693ff5276de7805bf7675bbc1",
+            "train_only_audit_events": 4
+          }
+        },
+        {
+          "canonical": {
+            "fitted_state_sha256": "f49e8220ebc7673f664885f2abba1f751e25017749cbf297b4ac4cbab57b5975",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192889,
+          "fold": 4,
+          "permutation_seed": 193089,
+          "permuted": {
+            "fitted_state_sha256": "c2b9c654c4d35c9ae98377a49fe4f9cb074bcb1da06636b0387c0ff513d8308a",
+            "train_only_audit_events": 4
+          }
+        }
+      ],
+      "jaccard": 0.013888888888888888,
+      "permuted": {
+        "pr_auc": 0.7317289488599943,
+        "prevalence": 0.024166666666666666,
+        "roc_auc": 0.9901218983459603
+      },
+      "repeat": 17,
+      "selected_by_both": 4,
+      "selected_by_exactly_one": 284,
+      "selected_canonical": 147,
+      "selected_permuted": 145,
+      "signed_auc_difference": -0.000372265549829387,
+      "status": "eligible"
+    },
+    {
+      "absolute_auc_difference": 0.001693886829638891,
+      "canonical": {
+        "pr_auc": 0.767104900866599,
+        "prevalence": 0.024333333333333335,
+        "roc_auc": 0.99115278544565
+      },
+      "expected_random_set_jaccard": 0.010931669425060742,
+      "fit_audit": [
+        {
+          "canonical": {
+            "fitted_state_sha256": "3f94483485c665d0f1e89346d87fc6d50b3318a0f996dd3e76eb62eab1771039",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192890,
+          "fold": 0,
+          "permutation_seed": 193090,
+          "permuted": {
+            "fitted_state_sha256": "fcff38f442fefa7c3e0fa35605090d6e3da9d2c53189375980ebd6ba4a1c3086",
+            "train_only_audit_events": 4
+          }
+        },
+        {
+          "canonical": {
+            "fitted_state_sha256": "bc9dd6046a85e0405a2f5b4303999ce7364a0e2a81987acbd78690dde7b4d1fc",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192891,
+          "fold": 1,
+          "permutation_seed": 193091,
+          "permuted": {
+            "fitted_state_sha256": "19bc17cd60907a667c0a4712991aa694b24ca9c3a1d06fde3d30344982265195",
+            "train_only_audit_events": 4
+          }
+        },
+        {
+          "canonical": {
+            "fitted_state_sha256": "931dd0cc40c2a35728e662a4a41ce8f4b16d7da340b051881bd9f25bd2bea4d6",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192892,
+          "fold": 2,
+          "permutation_seed": 193092,
+          "permuted": {
+            "fitted_state_sha256": "22a35d0919549dba40919e984173e540dff8f8f47c0ab5078ed5c806422715bd",
+            "train_only_audit_events": 4
+          }
+        },
+        {
+          "canonical": {
+            "fitted_state_sha256": "85e409708b68a3b0baa38ad5738d1f5e261168e947b49cb99cb84a4d33fa9c62",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192893,
+          "fold": 3,
+          "permutation_seed": 193093,
+          "permuted": {
+            "fitted_state_sha256": "eb325c02f0100d0e9c79b0e9c357edebcc2a49db4cd6692752dded1f54ee5461",
+            "train_only_audit_events": 4
+          }
+        },
+        {
+          "canonical": {
+            "fitted_state_sha256": "7d4a0ccd2cb3ba7e4a8bf47b0cac49fd2578c73c32a149193caef7cf1549c08f",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192894,
+          "fold": 4,
+          "permutation_seed": 193094,
+          "permuted": {
+            "fitted_state_sha256": "43b9984156528b05d6640e4cee9ef959df4803fded7861466b7e8bd15e09af82",
+            "train_only_audit_events": 4
+          }
+        }
+      ],
+      "jaccard": 0.015503875968992248,
+      "permuted": {
+        "pr_auc": 0.7530567410422997,
+        "prevalence": 0.019333333333333334,
+        "roc_auc": 0.9928466722752889
+      },
+      "repeat": 18,
+      "selected_by_both": 4,
+      "selected_by_exactly_one": 254,
+      "selected_canonical": 146,
+      "selected_permuted": 116,
+      "signed_auc_difference": 0.001693886829638891,
+      "status": "eligible"
+    },
+    {
+      "absolute_auc_difference": 0.00640886621502279,
+      "canonical": {
+        "pr_auc": 0.6366955271621013,
+        "prevalence": 0.022333333333333334,
+        "roc_auc": 0.9859056785803556
+      },
+      "expected_random_set_jaccard": 0.009787262137422264,
+      "fit_audit": [
+        {
+          "canonical": {
+            "fitted_state_sha256": "b8b5bd9a64a42a76941e0638b6f3e295d72ba6126547a2ad149fa602e951a9fa",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192895,
+          "fold": 0,
+          "permutation_seed": 193095,
+          "permuted": {
+            "fitted_state_sha256": "eac5e539d6f47423c23442b002cdb3e3c892aebaf6b46561b5689ec76b5954f4",
+            "train_only_audit_events": 4
+          }
+        },
+        {
+          "canonical": {
+            "fitted_state_sha256": "0cff434ea85396ca341b2e9cca55a88a4a821e736e7124271d190848cd71deda",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192896,
+          "fold": 1,
+          "permutation_seed": 193096,
+          "permuted": {
+            "fitted_state_sha256": "18e197df0a261085bc40d6ee27e8d0d0bbff5470c085c789b2edf2603d50ac9f",
+            "train_only_audit_events": 4
+          }
+        },
+        {
+          "canonical": {
+            "fitted_state_sha256": "b0b19f8b62c0312a202dd79cdb409cffddfc35069da9cc6c1aa699373ba65e68",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192897,
+          "fold": 2,
+          "permutation_seed": 193097,
+          "permuted": {
+            "fitted_state_sha256": "4165d40f50d49c79e4936d9ff16573dd50e0f4dbe569c97cab64a5e679540402",
+            "train_only_audit_events": 4
+          }
+        },
+        {
+          "canonical": {
+            "fitted_state_sha256": "ee3f55b4cd7135a6bfbf628e179af25ce28e190bce20c977e679e5f933ca7a17",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192898,
+          "fold": 3,
+          "permutation_seed": 193098,
+          "permuted": {
+            "fitted_state_sha256": "ee6a90c1f1db81e168fa3c268c285880eabb86c0be9fe07334167b7d46e5cb28",
+            "train_only_audit_events": 4
+          }
+        },
+        {
+          "canonical": {
+            "fitted_state_sha256": "7a730128379e5000ca974d5af97df751af27b6a57239d0bb153c0d379cff7901",
+            "train_only_audit_events": 4
+          },
+          "cluster_seed": 192899,
+          "fold": 4,
+          "permutation_seed": 193099,
+          "permuted": {
+            "fitted_state_sha256": "7057544d0a205a300f030d01895617f965cd2d9e62ef0acc662a4b12071b453d",
+            "train_only_audit_events": 4
+          }
+        }
+      ],
+      "jaccard": 0.02608695652173913,
+      "permuted": {
+        "pr_auc": 0.6562787402748752,
+        "prevalence": 0.016999999999999998,
+        "roc_auc": 0.9923145447953784
+      },
+      "repeat": 19,
+      "selected_by_both": 6,
+      "selected_by_exactly_one": 224,
+      "selected_canonical": 134,
+      "selected_permuted": 102,
+      "signed_auc_difference": 0.00640886621502279,
+      "status": "eligible"
+    }
+  ],
+  "primary_criteria": {
+    "auc_floor": 0.85,
+    "max_auc_difference": 0.02,
+    "max_jaccard": 0.1,
+    "qualifying_pairs": 20
+  },
+  "protocol_sha256": "a66d5502c7ee26296a9b46ef7c889a73c19592b535c4fa10fefb5abbe282cfb9",
+  "registered_repeats": 20,
+  "sensitivity": [
+    {
+      "auc_floor": 0.8,
+      "max_auc_difference": 0.01,
+      "max_jaccard": 0.05,
+      "qualifying_pairs": 20
+    },
+    {
+      "auc_floor": 0.8,
+      "max_auc_difference": 0.01,
+      "max_jaccard": 0.1,
+      "qualifying_pairs": 20
+    },
+    {
+      "auc_floor": 0.8,
+      "max_auc_difference": 0.01,
+      "max_jaccard": 0.2,
+      "qualifying_pairs": 20
+    },
+    {
+      "auc_floor": 0.8,
+      "max_auc_difference": 0.02,
+      "max_jaccard": 0.05,
+      "qualifying_pairs": 20
+    },
+    {
+      "auc_floor": 0.8,
+      "max_auc_difference": 0.02,
+      "max_jaccard": 0.1,
+      "qualifying_pairs": 20
+    },
+    {
+      "auc_floor": 0.8,
+      "max_auc_difference": 0.02,
+      "max_jaccard": 0.2,
+      "qualifying_pairs": 20
+    },
+    {
+      "auc_floor": 0.8,
+      "max_auc_difference": 0.03,
+      "max_jaccard": 0.05,
+      "qualifying_pairs": 20
+    },
+    {
+      "auc_floor": 0.8,
+      "max_auc_difference": 0.03,
+      "max_jaccard": 0.1,
+      "qualifying_pairs": 20
+    },
+    {
+      "auc_floor": 0.8,
+      "max_auc_difference": 0.03,
+      "max_jaccard": 0.2,
+      "qualifying_pairs": 20
+    },
+    {
+      "auc_floor": 0.85,
+      "max_auc_difference": 0.01,
+      "max_jaccard": 0.05,
+      "qualifying_pairs": 20
+    },
+    {
+      "auc_floor": 0.85,
+      "max_auc_difference": 0.01,
+      "max_jaccard": 0.1,
+      "qualifying_pairs": 20
+    },
+    {
+      "auc_floor": 0.85,
+      "max_auc_difference": 0.01,
+      "max_jaccard": 0.2,
+      "qualifying_pairs": 20
+    },
+    {
+      "auc_floor": 0.85,
+      "max_auc_difference": 0.02,
+      "max_jaccard": 0.05,
+      "qualifying_pairs": 20
+    },
+    {
+      "auc_floor": 0.85,
+      "max_auc_difference": 0.02,
+      "max_jaccard": 0.1,
+      "qualifying_pairs": 20
+    },
+    {
+      "auc_floor": 0.85,
+      "max_auc_difference": 0.02,
+      "max_jaccard": 0.2,
+      "qualifying_pairs": 20
+    },
+    {
+      "auc_floor": 0.85,
+      "max_auc_difference": 0.03,
+      "max_jaccard": 0.05,
+      "qualifying_pairs": 20
+    },
+    {
+      "auc_floor": 0.85,
+      "max_auc_difference": 0.03,
+      "max_jaccard": 0.1,
+      "qualifying_pairs": 20
+    },
+    {
+      "auc_floor": 0.85,
+      "max_auc_difference": 0.03,
+      "max_jaccard": 0.2,
+      "qualifying_pairs": 20
+    },
+    {
+      "auc_floor": 0.9,
+      "max_auc_difference": 0.01,
+      "max_jaccard": 0.05,
+      "qualifying_pairs": 20
+    },
+    {
+      "auc_floor": 0.9,
+      "max_auc_difference": 0.01,
+      "max_jaccard": 0.1,
+      "qualifying_pairs": 20
+    },
+    {
+      "auc_floor": 0.9,
+      "max_auc_difference": 0.01,
+      "max_jaccard": 0.2,
+      "qualifying_pairs": 20
+    },
+    {
+      "auc_floor": 0.9,
+      "max_auc_difference": 0.02,
+      "max_jaccard": 0.05,
+      "qualifying_pairs": 20
+    },
+    {
+      "auc_floor": 0.9,
+      "max_auc_difference": 0.02,
+      "max_jaccard": 0.1,
+      "qualifying_pairs": 20
+    },
+    {
+      "auc_floor": 0.9,
+      "max_auc_difference": 0.02,
+      "max_jaccard": 0.2,
+      "qualifying_pairs": 20
+    },
+    {
+      "auc_floor": 0.9,
+      "max_auc_difference": 0.03,
+      "max_jaccard": 0.05,
+      "qualifying_pairs": 20
+    },
+    {
+      "auc_floor": 0.9,
+      "max_auc_difference": 0.03,
+      "max_jaccard": 0.1,
+      "qualifying_pairs": 20
+    },
+    {
+      "auc_floor": 0.9,
+      "max_auc_difference": 0.03,
+      "max_jaccard": 0.2,
+      "qualifying_pairs": 20
+    }
+  ]
+}

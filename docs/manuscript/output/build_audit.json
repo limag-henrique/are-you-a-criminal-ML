@@ -1,0 +1,90 @@
+{
+  "results": [
+    {
+      "key": "abstract",
+      "label": "Short Abstract (max. 250 words)",
+      "status": "OK",
+      "pdf": "Abstract_250w_BLIND.pdf",
+      "bytes": 97214,
+      "pages": 1,
+      "pymupdf_chars": 1791,
+      "pypdf_chars": 1795,
+      "words_pymupdf": 251,
+      "metadata": {
+        "format": "PDF 1.5",
+        "title": "What a Wanted List Can Tell Us: Auditing Face-Based Crime Claims (Short Abstract)",
+        "author": "",
+        "subject": "",
+        "keywords": "democratic oversight, wanted notices, measurement validity, biometric auditing, digital sovereignty",
+        "creator": "",
+        "producer": "xdvipdfmx (0.1)",
+        "creationDate": "D:20261229011627-00'00'",
+        "modDate": "",
+        "trapped": "",
+        "encryption": ""
+      },
+      "anonymity_hits": [],
+      "anonymity_pass": true,
+      "abstract_txt_words": 219,
+      "limit_pass": true
+    },
+    {
+      "key": "extended",
+      "label": "Anonymized Extended Abstract (max. 5,500 chars PDF)",
+      "status": "OK",
+      "pdf": "Weizenbaum2027_Extended_Abstract_BLIND.pdf",
+      "bytes": 299763,
+      "pages": 2,
+      "pymupdf_chars": 5148,
+      "pypdf_chars": 5162,
+      "words_pymupdf": 743,
+      "metadata": {
+        "format": "PDF 1.5",
+        "title": "What a Wanted List Can Tell Us: Auditing Face-Based Crime Claims",
+        "author": "",
+        "subject": "",
+        "keywords": "democratic oversight, wanted notices, measurement validity, biometric auditing, digital sovereignty",
+        "creator": "",
+        "producer": "xdvipdfmx (0.1)",
+        "creationDate": "D:20261229011630-00'00'",
+        "modDate": "",
+        "trapped": "",
+        "encryption": ""
+      },
+      "anonymity_hits": [],
+      "anonymity_pass": true,
+      "worst_pdf_chars": 5162,
+      "limit_pass": true
+    },
+    {
+      "key": "full",
+      "label": "Full Unified Article (LaTeX + TikZ + Tables + Vector Figs)",
+      "status": "OK",
+      "pdf": "Weizenbaum2027_Full_Article_BLIND.pdf",
+      "bytes": 295289,
+      "pages": 8,
+      "pymupdf_chars": 37068,
+      "pypdf_chars": 37163,
+      "words_pymupdf": 4990,
+      "metadata": {
+        "format": "PDF 1.5",
+        "title": "What a Wanted List Can Tell Us: Auditing the Evidence Behind Face-Based Crime Claims",
+        "author": "",
+        "subject": "",
+        "keywords": "democratic oversight, wanted notices, measurement validity, biometric auditing, clustering instability, digital sovereignty, AI governance",
+        "creator": "",
+        "producer": "xdvipdfmx (0.1)",
+        "creationDate": "D:20261229011633-00'00'",
+        "modDate": "",
+        "trapped": "",
+        "encryption": ""
+      },
+      "anonymity_hits": [],
+      "anonymity_pass": true
+    }
+  ],
+  "overleaf_zip": {
+    "zip": "Weizenbaum2027_Overleaf_Complete.zip",
+    "bytes": 438061
+  }
+}
